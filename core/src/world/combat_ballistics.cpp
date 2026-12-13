@@ -2,7 +2,7 @@
 // 输入 → TryFire 检查计时与空槽 → 记录本步姿态 → StepProjectiles 查询相交 → 写回事件。
 // 客户端只预测本机的装备状态，命中、建筑变化和比分由服务端统一决定。
 #include "combat_ballistics.hpp"
-#include "../player_presentation.hpp"
+#include "client/player_presentation.hpp"
 
 #include <Jolt/Math/Trigonometry.h>
 #include <Jolt/Physics/Body/BodyLock.h>

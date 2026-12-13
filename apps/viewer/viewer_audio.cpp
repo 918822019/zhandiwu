@@ -1,6 +1,6 @@
 // PCM 是按固定时间间隔排列的振幅样本。把正弦音与滤过的噪声混合，再用包络控制响度。
 #include "viewer_audio.hpp"
-#include "../viewer_content.hpp"
+#include "viewer_content.hpp"
 
 #include <raymath.h>
 #include <algorithm>

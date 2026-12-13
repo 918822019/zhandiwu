@@ -18,14 +18,14 @@ GUIDE = r"""# 模块 3 网络传输层全景学习地图
 | --- | --- | --- |
 | 1 · 找到边界 | [网络公共类型](../core/net_transport/include/net_common.hpp)、[C99 接口](../core/include/sim_ffi.h) | `PeerId`、通道、输入和快照。服务端是 peer 0，客户端 peer 1 至 64 对应玩家槽位 0 至 63。 |
 | 2 · 看一次入房 | [Track B 会话](../core/net_transport/track_b_channel_udp/dual_channel_session.cpp) | 客户端提交 token 和 MapCRC64。可靠有序通道返回接纳或拒绝，并下发当时的建筑存活掩码。 |
-| 3 · 看一次输入与回包 | [游戏会话](../core/net_transport/game_session.cpp)、[输入编解码](../core/net_transport/track_a_codec/input_bundle_codec.cpp) | 快速通道发送连续最多三帧输入及最近解码的服务端帧号。服务端按槽位去重，并在下行快照确认已消费的客户端输入。 |
+| 3 · 看一次输入与回包 | [游戏会话](../core/net_transport/src/game_session.cpp)、[输入编解码](../core/net_transport/track_a_codec/input_bundle_codec.cpp) | 快速通道发送连续最多三帧输入及最近解码的服务端帧号。服务端按槽位去重，并在下行快照确认已消费的客户端输入。 |
 | 4 · 看一次 AOI 编码 | [快照差分](../core/net_transport/track_a_codec/snapshot_delta_codec.cpp) | 入场、离场、倒地、复活与开火等变化具有较高优先级。65 米内或前向半角 30° 范围内的角色优先更新，较远的普通更新分帧发送。双方保存同一份解码后的量化基准。 |
 | 5 · 对照两种传输 | [原生 UDP](../core/net_transport/track_b_channel_udp/native_udp_backend.cpp)、[单进程弱网](../core/net_transport/track_b_channel_udp/weaknet_loopback_backend.cpp) | 两个后端共用 Track B 握手和双通道规则。独服走真实套接字，64 人压测走带延迟、抖动和丢包的单进程队列。 |
-| 6 · 观察服务端一帧 | [固定节拍](../core/net_transport/track_d_dedi_hotreload/dedi_tick_scheduler.cpp)、[权威帧适配器](../apps/game_authority.hpp) | 60 Hz 逐槽消费输入、步进物理、更新掩码。常规快照 30 Hz，射击和破坏事件所在帧也可立即发包。 |
-| 7 · 跟踪 F5 | [联网钩子](../core/net_transport/udp_client_link.cpp)、[DLL 加载器](../core/net_transport/track_d_dedi_hotreload/core_dll_hot_reloader.cpp) | Viewer 宿主持有套接字与网络会话。DLL 运行时保存预测与插值状态，重新加载后附着同一组钩子、恢复检查点，再继续消费同一会话。 |
+| 6 · 观察服务端一帧 | [固定节拍](../core/net_transport/track_d_dedi_hotreload/dedi_tick_scheduler.cpp)、[权威帧适配器](../apps/dedi_svr/game_authority.hpp) | 60 Hz 逐槽消费输入、步进物理、更新掩码。常规快照 30 Hz，射击和破坏事件所在帧也可立即发包。 |
+| 7 · 跟踪 F5 | [联网钩子](../core/net_transport/src/udp_client_link.cpp)、[DLL 加载器](../core/net_transport/track_d_dedi_hotreload/core_dll_hot_reloader.cpp) | Viewer 宿主持有套接字与网络会话。DLL 运行时保存预测与插值状态，重新加载后附着同一组钩子、恢复检查点，再继续消费同一会话。 |
 | 8 · 比较 Track C | [GNS 后端](../core/net_transport/track_c_gns/gns_transport_backend.cpp)、[构建配置](../core/net_transport/track_c_gns/CMakeLists.txt) | 安装 GameNetworkingSockets 时可链接系统库。缺少库时用进程内 shim 验证接口契约。双开试玩使用 Track B 原生 UDP。 |
 
-**物理规则归属**　移动、姿态、实体弹命中、历史回溯与门楼坍塌由 `sim_core` 裁定。[应用适配器](../apps/game_authority.hpp) 调用公开的 `StepServer` 和 `WriteSnapshot`。网络库从 `SimWorldSnapshot` 与网络数据结构搬运字段，不操作物理世界。建筑存活掩码持续随快照校正，两端在收到权威更新后收敛。网络延迟和丢包仍会影响看到变化的时刻。每个数据报最多 1200 字节，网络拥塞或大量并发特效时，瞬态曳光与特效可被裁减。玩家和建筑状态继续以已确认的基准编码。
+**物理规则归属**　移动、姿态、实体弹命中、历史回溯与门楼坍塌由 `sim_core` 裁定。[应用适配器](../apps/dedi_svr/game_authority.hpp) 调用公开的 `StepServer` 和 `WriteSnapshot`。网络库从 `SimWorldSnapshot` 与网络数据结构搬运字段，不操作物理世界。建筑存活掩码持续随快照校正，两端在收到权威更新后收敛。网络延迟和丢包仍会影响看到变化的时刻。每个数据报最多 1200 字节，网络拥塞或大量并发特效时，瞬态曳光与特效可被裁减。玩家和建筑状态继续以已确认的基准编码。
 
 ## 在 Windows 上双开试玩
 

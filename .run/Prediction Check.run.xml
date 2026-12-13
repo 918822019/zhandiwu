@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <!-- 在 CLion 里选择这个配置会先构建 headless_bots，再用预测检查参数启动它。测试通过条件见 apps/test_main.cpp 的 VerifyPrediction。 -->
+  <!-- 在 CLion 里选择这个配置会先构建 headless_bots，再用预测检查参数启动它。测试通过条件见 apps/headless_bots/test_main.cpp 的 VerifyPrediction。 -->
   <configuration default="false" name="Prediction Check" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="--prediction-check" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Phase1JoltCharacterCore" TARGET_NAME="headless_bots" CONFIG_NAME="Debug-Visual Studio" RUN_TARGET_PROJECT_NAME="Phase1JoltCharacterCore" RUN_TARGET_NAME="headless_bots">
     <method v="2">
       <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />

@@ -1,7 +1,7 @@
 // 征服模式的对局规则。开局分队并配置旗点，每步先分配输入，再由世界统一推进。
 // 结算后把票数、旗点、个人装备和计分板写入 HUD（玩家在画面上看到的状态信息）。
 #include "tactical_rules.hpp"
-#include "../player_presentation.hpp"
+#include "client/player_presentation.hpp"
 
 #include <Jolt/Math/Trigonometry.h>
 #include <Jolt/Physics/Body/BodyLock.h>

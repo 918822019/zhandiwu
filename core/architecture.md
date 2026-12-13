@@ -1,6 +1,6 @@
 # 从一次按键读懂模拟核心
 
-先看 [SimWorld 的公开接口](include/sim/sim_world.hpp) 和 [每步的执行顺序](src/sim_world.cpp)。一个世界保存一局地图、角色和比分。槽号是角色在数组中的位置，步号是模拟已经前进的次数。两者用处不同，例如第 120 步可以同时更新 64 个槽。
+先看 [SimWorld 的公开接口](include/sim/sim_world.hpp) 和 [每步的执行顺序](src/world/sim_world.cpp)。一个世界保存一局地图、角色和比分。槽号是角色在数组中的位置，步号是模拟已经前进的次数。两者用处不同，例如第 120 步可以同时更新 64 个槽。
 
 ## 客户端这一帧做什么
 
@@ -8,8 +8,8 @@
 
 1. `PollNetwork` 收取服务器结果。`Ingest` 先校验整份快照，再把本机角色交给预测器，其他角色交给插值器。
 2. `Advance` 累积这次画面经过的秒数。每够 1/60 秒就执行一步，余数留给下一帧。如果屏幕每秒刷新 120 次，通常两帧画面才推进一步。短按动作可以暂存到下一步。
-3. [预测器](src/client_predictor.cpp) 先按本机输入计算位置。假设本机已走到第 12 步，服务器只确认到第 10 步。需要纠正时，先恢复第 10 步的权威状态，再重演第 11、12 步。
-4. `Publish` 把本机预测结果和[远端插值](src/remote_interpolator.cpp)放进同一份画面。插值是在两个已知时刻之间估算中间位置，能让远端角色在两次收包之间继续平滑移动。
+3. [预测器](src/client/client_predictor.cpp) 先按本机输入计算位置。假设本机已走到第 12 步，服务器只确认到第 10 步。需要纠正时，先恢复第 10 步的权威状态，再重演第 11、12 步。
+4. `Publish` 把本机预测结果和[远端插值](src/client/remote_interpolator.cpp)放进同一份画面。插值是在两个已知时刻之间估算中间位置，能让远端角色在两次收包之间继续平滑移动。
 
 ### 界面应该读哪一份数据
 
@@ -17,8 +17,8 @@
 | --- | --- | --- |
 | 角色位置、动作和特效 | `sim_client_tick_and_interpolate` 返回的 `SimRenderView` | 数组按本帧可见角色紧凑排列。用 `player_slot_ids[i]` 找到第 i 行对应的角色。数组由核心复用，跨帧保留时要复制。 |
 | 票数、旗点、计分板 | `sim_client_get_match_hud` | 全局结果以服务器为准。战术数据尚未就绪时返回 false。 |
-| 本机姿态、弹药和换弹进度 | 同一份 HUD | [共用的显示规则](src/player_presentation.hpp)用本机预测值更新个人字段，保留最近一次收到的比分。换人后按 `local_slot_id` 找当前角色。 |
-| 翻越提示、复活倒计时和网络读数 | `sim_client_get_ui_extras` | [翻越提示](src/client_vault_hint.cpp)会检查当前建筑位图。实际动作由世界判定。队员编号 255 表示没有候选，负的往返时间表示尚无测量值。 |
+| 本机姿态、弹药和换弹进度 | 同一份 HUD | [共用的显示规则](src/client/player_presentation.hpp)用本机预测值更新个人字段，保留最近一次收到的比分。换人后按 `local_slot_id` 找当前角色。 |
+| 翻越提示、复活倒计时和网络读数 | `sim_client_get_ui_extras` | [翻越提示](src/client/client_vault_hint.cpp)会检查当前建筑位图。实际动作由世界判定。队员编号 255 表示没有候选，负的往返时间表示尚无测量值。 |
 
 ## 服务器怎样结算一步
 
@@ -30,9 +30,9 @@
 | 2 | [StepSlot](src/world/character_locomotion.cpp) | 依槽号检查复活、移动、姿态与碰撞，每个存活角色移动后处理本步动作。 |
 | 3 | [RecordHistory 和 StepProjectiles](src/world/combat_ballistics.cpp) | 存入当前姿态，按输入记录的时间偏移查询历史，写出游戏事件与建筑变化。 |
 | 4 | [SwapSquads 和 TickFlags](src/world/tactical_rules.cpp) | 处理倒地后的自动换人，按双方在场人数推进占点，结算票数和胜负。 |
-| 5 | [RefreshLiveContacts](src/world/character_locomotion.cpp) 和 [WriteSnapshot](src/sim_world.cpp) | 若建筑发生变化，先刷新角色接触并重记本步姿态。调用方随后可提取该步快照。 |
+| 5 | [RefreshLiveContacts](src/world/character_locomotion.cpp) 和 [WriteSnapshot](src/world/sim_world.cpp) | 若建筑发生变化，先刷新角色接触并重记本步姿态。调用方随后可提取该步快照。 |
 
-[世界协调器](src/sim_world.cpp)中的 `Impl` 按顺序创建物理场、角色、战术规则和战斗系统。公开接口只持有指向它的指针，这种写法叫 Pimpl。[物理场](src/world/jolt_physics_host.hpp)的第一个成员负责初始化 Jolt，所有角色和刚体释放完毕后才会销毁它。
+[世界协调器](src/world/sim_world.cpp)中的 `Impl` 按顺序创建物理场、角色、战术规则和战斗系统。公开接口只持有指向它的指针，这种写法叫 Pimpl。[物理场](src/world/jolt_physics_host.hpp)的第一个成员负责初始化 Jolt，所有角色和刚体释放完毕后才会销毁它。
 
 ## 三种历史记录如何区分
 
@@ -40,7 +40,7 @@
 | --- | --- | --- |
 | [本机预测](include/sim/client_predictor.hpp) | 最近 128 步的本机输入与状态 | 服务器确认的客户端输入步号 |
 | [角色姿态](include/sim/ballistics.hpp) | 32 行，每行最多 64 个角色 | 服务器步号减去回看步数，最多回看 9 步 |
-| [网络会话](net_transport/game_session.cpp) | 每个会话的 64 格已解码快照 | 对端确认的服务器步号，格子已被覆盖时不能继续用旧基准 |
+| [网络会话](net_transport/src/game_session.cpp) | 每个会话的 64 格已解码快照 | 对端确认的服务器步号，格子已被覆盖时不能继续用旧基准 |
 
 这些数组都循环使用。例如 64 格的历史中，第 100 步和第 164 步都落在第 36 格。会话层要核对格中保存的完整步号，才能用它解释下一份差量。
 

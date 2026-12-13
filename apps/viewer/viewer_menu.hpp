@@ -3,7 +3,7 @@
 // ESC 菜单。Menu 记住跨帧的选择，MenuPanel 负责把面板坐标换成屏幕像素。
 // 每帧由 Menu::Draw 分派给当前页。需要切换对局时，按钮只向主循环交回一个动作。
 #include "viewer_lobby.hpp"
-#include "../viewer_theme.hpp"
+#include "viewer_theme.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>

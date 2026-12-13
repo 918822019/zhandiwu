@@ -40,10 +40,10 @@ set_tests_properties(baker.independent_validation PROPERTIES FIXTURES_REQUIRED b
 # 只有兼容性测试需要编译核心里的解码器，用它们直接读取烘焙结果。
 # 小型 JSON 读取器只负责查清单。二进制解码直接使用下方三个核心源文件。
 add_executable(test_core_asset_compat test_core_asset_compat.cpp mini_json.cpp
-    "${REPO}/core/src/sim_map.cpp" "${REPO}/core/src/weapon_catalog.cpp"
-    "${REPO}/core/src/sim_anim_library.cpp")
+    "${REPO}/core/src/assets/sim_map.cpp" "${REPO}/core/src/assets/weapon_catalog.cpp"
+    "${REPO}/core/src/assets/sim_anim_library.cpp")
 target_include_directories(test_core_asset_compat PRIVATE
-    "${REPO}/core/include" "${REPO}/core/src" "${REPO}/shared/include")
+    "${REPO}/core/include" "${REPO}/core/src/assets" "${REPO}/shared/include")
 # 这三个程序只用标准库和仓库源码，无需在链接后扫描、复制 vcpkg 的 DLL。
 # 只设置本工程的目标，避免用户全局安装的 vcpkg 在这里额外启动 PowerShell。
 if(CMAKE_GENERATOR MATCHES "Visual Studio")

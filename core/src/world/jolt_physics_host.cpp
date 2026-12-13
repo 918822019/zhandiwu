@@ -1,5 +1,5 @@
 #include "jolt_physics_host.hpp"
-#include "../map_collision.hpp"
+#include "assets/map_collision.hpp"
 
 #include <Jolt/Core/Factory.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>

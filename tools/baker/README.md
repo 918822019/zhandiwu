@@ -70,9 +70,9 @@ python tools/baker/validate_cooked_assets.py out/build/baker/preview
 
 | 文件 | 怎么读 | 本机示例 |
 | --- | --- | --- |
-| `rotterdam_greybox.simmap` | [核心地图读取器](../../core/src/sim_map.cpp)读取静态碰撞和建筑支撑表 | 17 个静态几何体、4 栋楼、80 件构件，CRC64 为 `1220a8a3b0313eac` |
+| `rotterdam_greybox.simmap` | [核心地图读取器](../../core/src/assets/sim_map.cpp)读取静态碰撞和建筑支撑表 | 17 个静态几何体、4 栋楼、80 件构件，CRC64 为 `1220a8a3b0313eac` |
 | `rotterdam_greybox.json` | [独立校验器](validate_cooked_assets.py)核对顶点、面朝向、旗点和出生区 | `crc64` 存的是配套地图的校验值。三角形下标只保存在 JSON 中 |
-| `bf_tactical.simanim` | [核心动画读取器](../../core/src/sim_anim_library.cpp)按动作和帧号取姿势 | 7 动作，CRC64 为 `785fb3b54b98663d` |
+| `bf_tactical.simanim` | [核心动画读取器](../../core/src/assets/sim_anim_library.cpp)按动作和帧号取姿势 | 7 动作，CRC64 为 `785fb3b54b98663d` |
 | `bf_tactical_legacy.simanim` | 同一个读取器也支持旧的五动作排列 | 5 动作，CRC64 为 `a39d6c86436677f8` |
 
 ## 两个入口，共用一套写入器

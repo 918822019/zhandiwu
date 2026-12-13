@@ -15,9 +15,9 @@
 - **4 张实战地图、8 把主武器（`0..7`）。** 新地图[战壕前哨](content/maps/trench_outpost/map.json)有 A～D 四个据点。在战术对局按 `8` 选战壕霰弹枪（`trench_shotgun`），按 `G` 使用装备的道具。四项被动技能可自由组合。
 - **大厅与账号。** [平台的 30 条 HTTP 路由](docs/03_构建运行调试与常见问题速查.md#平台-30-条-http-接口)包括公开的 `GET /api/v1/metrics`，可查排队人数、活跃房间与请求量。新账号和改密使用 [PBKDF2-HMAC-SHA256](platform/internal/db/password.go)（10 万次迭代）。旧账号[登录成功后](platform/internal/db/account.go)自动升级原有的加盐 SHA-256 记录。
 - **战术对局。** [Bot AI](core/src/world/tactical_rules.cpp) 会检查视线（LOS），按高低差调整瞄准俯仰角，遇到矮墙尝试翻越，遇到高墙绕行，己方据点受威胁时会回防。[模拟核心](core/src/world/combat_ballistics.cpp)区分爆炸物直击和溅射，遮挡物能挡住溅射，直击对象只结算一次。半自动触发只认新按下的那一步，切枪会保留各自余弹，来回切换也不会补满。[脱战回血](core/src/world/tactical_rules.cpp)默认等 5 秒，装备快速恢复后等 3 秒。
-- **联机与大厅。** [可靠击杀播报](core/net_transport/game_session.cpp)可以补上丢失的快照事件，客户端会去重。独服支持[断线重连](apps/game_authority.hpp)，带名单的房间为原玩家保留本局累计战绩。平台支持[派对组队](platform/guide_zh.md)、房间与战报详情和[全服排行榜](platform/internal/db/stats.go)。
+- **联机与大厅。** [可靠击杀播报](core/net_transport/src/game_session.cpp)可以补上丢失的快照事件，客户端会去重。独服支持[断线重连](apps/dedi_svr/game_authority.hpp)，带名单的房间为原玩家保留本局累计战绩。平台支持[派对组队](platform/guide_zh.md)、房间与战报详情和[全服排行榜](platform/internal/db/stats.go)。
 - **UE 5.8 模块化。** `BfClient` 各模块使用独立编译的 `.cpp` 文件，`.inl` 文件数为 0。[战斗 HUD](ue_client/Source/BfClient/Private/BfHudCombat.cpp)和[地图主题](ue_client/Source/BfClient/Private/BfMapThemeTrainingRange.cpp)各有入口。[程序化音效](ue_client/Source/BfClient/Private/BfHarborAudio.cpp)覆盖战斗、脚步、占点、胜负、低血量心跳和港区风声、水声。[系统设置](ue_client/Source/BfClient/Private/BfMenuSettings.cpp)可分别调总音量、音效和环境音，还能设置灵敏度、反转 Y 轴、开镜与蹲伏方式、视野、准星、HUD、小地图、帧率上限、垂直同步和窗口模式。
-- **Raylib。** [查看器](apps/viewer_guide.zh-CN.md)将[场景绘制](apps/viewer/viewer_world_render.cpp)、[按键](apps/viewer/viewer_input.cpp)、[道具反馈](apps/viewer/viewer_feedback.cpp)与[音效](apps/viewer/viewer_audio.cpp)拆开。没有音频设备时仍能操作。正常关闭后，语言、音量、视野和帧率等设置保存在程序旁的 `viewer_settings.ini`。
+- **Raylib。** [查看器](apps/viewer/viewer_guide.zh-CN.md)将[场景绘制](apps/viewer/viewer_world_render.cpp)、[按键](apps/viewer/viewer_input.cpp)、[道具反馈](apps/viewer/viewer_feedback.cpp)与[音效](apps/viewer/viewer_audio.cpp)拆开。没有音频设备时仍能操作。正常关闭后，语言、音量、视野和帧率等设置保存在程序旁的 `viewer_settings.ini`。
 
 ## 先玩一局
 
@@ -144,9 +144,9 @@ Invoke-RestMethod 'http://127.0.0.1:19103/api/v1/metrics' | Select-Object queued
 .\build\sim_viewer.exe
 ```
 
-[Raylib 查看器](apps/debug_viewer.cpp)离线默认加载鹿特丹。WASD 移动，鼠标转向，空格跳跃，Esc 打开菜单。**战术对局里滚轮切枪，Alt 加滚轮调镜头距离，按住 Tab 时滚轮翻计分板。** 内置门楼靶场里直接滚动就能缩放。画面帧率可调，物理始终每秒 60 步。
+[Raylib 查看器](apps/viewer/debug_viewer.cpp)离线默认加载鹿特丹。WASD 移动，鼠标转向，空格跳跃，Esc 打开菜单。**战术对局里滚轮切枪，Alt 加滚轮调镜头距离，按住 Tab 时滚轮翻计分板。** 内置门楼靶场里直接滚动就能缩放。画面帧率可调，物理始终每秒 60 步。
 
-按 F7 重置本地沙盘或重开本地对局，F8 切换中英文，F9 查看调试数据。F1 切换回滚平滑，F3 切换远端插值。F5 重载核心时，DLL 主持的本地对局会重新开始。详见[查看器操作指南](apps/viewer_guide.zh-CN.md)。
+按 F7 重置本地沙盘或重开本地对局，F8 切换中英文，F9 查看调试数据。F1 切换回滚平滑，F3 切换远端插值。F5 重载核心时，DLL 主持的本地对局会重新开始。详见[查看器操作指南](apps/viewer/viewer_guide.zh-CN.md)。
 
 想把大厅和网络问题分开排查，可在终端 A 启动下面的独服，看到 `Listening on UDP 27015` 后，在终端 B 和 C 各运行一次第二条命令。双方都用内置测试场景。`--fake-rtt` 和 `--fake-loss` 分别模拟 80 毫秒往返延迟和 2% 丢包。
 
@@ -162,9 +162,9 @@ Invoke-RestMethod 'http://127.0.0.1:19103/api/v1/metrics' | Select-Object queued
 | 模块 | 负责回答的问题 | 从这里进代码 |
 | --- | --- | --- |
 | 1 · 平台大厅 | 谁登录了，选了什么配装，在哪个房间，战报存到哪里？ | [Go 服务](platform/cmd/platform_srv/main.go) → [匹配器](platform/internal/matchmaker/matchmaker.go) → [SQLite](platform/internal/db/db.go) |
-| 2 · 模拟核心 | 一条指令过后，角色在哪里，哪些物体仍有碰撞？ | [SimWorld 接口](core/include/sim/sim_world.hpp) → [固定步进](core/src/sim_world.cpp) → [本机预测](core/src/client_predictor.cpp) |
-| 3 · 网络与独服 | 如何收齐本步可用的输入，算出结果，再把变化发给各人？ | [独服入口](apps/bf_dedi_svr.cpp) → [GameAuthority::Frame](apps/game_authority.hpp) → [网络会话](core/net_transport/game_session.cpp) |
-| 4 · 客户端与调试 | 键盘输入如何交给核心，核心数据如何变成画面？ | [UE 玩家](ue_client/Source/BfClient/Private/BfFirstPersonPawn.cpp) → [渲染导演](ue_client/Source/BfClient/Private/BfRenderDirectorActor.cpp) → [对局会话](ue_client/Source/BfClient/Private/BfCoreSessionController.cpp) → [核心桥接](ue_client/Source/BfClient/Private/BfShellCoreBridge.cpp) · [Raylib 查看器](apps/debug_viewer.cpp) |
+| 2 · 模拟核心 | 一条指令过后，角色在哪里，哪些物体仍有碰撞？ | [SimWorld 接口](core/include/sim/sim_world.hpp) → [固定步进](core/src/world/sim_world.cpp) → [本机预测](core/src/client/client_predictor.cpp) |
+| 3 · 网络与独服 | 如何收齐本步可用的输入，算出结果，再把变化发给各人？ | [独服入口](apps/dedi_svr/bf_dedi_svr.cpp) → [GameAuthority::Frame](apps/dedi_svr/game_authority.hpp) → [网络会话](core/net_transport/src/game_session.cpp) |
+| 4 · 客户端与调试 | 键盘输入如何交给核心，核心数据如何变成画面？ | [UE 玩家](ue_client/Source/BfClient/Private/BfFirstPersonPawn.cpp) → [渲染导演](ue_client/Source/BfClient/Private/BfRenderDirectorActor.cpp) → [对局会话](ue_client/Source/BfClient/Private/BfCoreSessionController.cpp) → [核心桥接](ue_client/Source/BfClient/Private/BfShellCoreBridge.cpp) · [Raylib 查看器](apps/viewer/debug_viewer.cpp) |
 | 5 · 离线烘焙 | 怎样把地图、装备、模式、阵营整理为各端可读的文件？ | [内容说明](content/schema.md) → [命令行入口](tools/baker/bf_asset_baker_cli.cpp) → [独立校验](tools/baker/validate_cooked_assets.py) · [UE 场景与动作导出](ue_client/Plugins/Baker/Source/BfBaker/Private/BfSimBakerCommandlet.cpp) |
 
 **跟一次大厅开房。** [HTTP 接口](platform/internal/api/deps.go)通过 `AccountStore` 读写账号、`CatalogReader` 查目录、`MatchService` 提交匹配。[匹配器](platform/internal/matchmaker/deps.go)通过 `Store` 读配装、存战报，通过 `RoomLauncher` 探测端口、启动独服。具体用法见[内存测试示例](docs/02_术语白话词典与核心设计决策.md#30-go-依赖反转与纯内存单测)。[目录加载](platform/internal/catalog/load.go)和[开房器](platform/internal/spawner/spawner.go)都调用 [formatutil](platform/internal/formatutil/crc.go) 统一 CRC 文本格式，目录包无需导入开房器。
@@ -173,18 +173,18 @@ Invoke-RestMethod 'http://127.0.0.1:19103/api/v1/metrics' | Select-Object queued
 
 **内容从哪里来？** [Baker](tools/baker/content_packer.cpp) 把 `content/` 下的[源数据](content/schema.md)烘焙为 `cooked_sim_data/` 下的 `SMAP v2` 地图、`SWEP v1` 武器包与 JSON 清单。平台用清单检查地图与配装，独服和客户端核心读二进制数据，两个界面按同一编号查名称和简介。详见[内容数据流](docs/01_小白架构全景与阅读地图.md#引擎代码和游戏内容怎样分工)。
 
-**四端怎样读写同一张图？** `shared/include/bf_format/` 用三个纯 C++20 头文件定义 [CRC64 与文件头](shared/include/bf_format/crc64.hpp)、[SMAP 地图](shared/include/bf_format/smap_format.hpp)和 [SWEP 记录](shared/include/bf_format/swep_format.hpp)。[地图写入器](tools/baker/simmap_writer.cpp)按这些约定写包，[核心](core/src/sim_map.cpp)、[Raylib](apps/viewer/viewer_session.cpp) 和 [UE 战场](ue_client/Source/BfClient/Private/BfBattlefield.cpp)用同一个 `bf_format::ParseSmap` 读 v1 和 v2 地图。
+**四端怎样读写同一张图？** `shared/include/bf_format/` 用三个纯 C++20 头文件定义 [CRC64 与文件头](shared/include/bf_format/crc64.hpp)、[SMAP 地图](shared/include/bf_format/smap_format.hpp)和 [SWEP 记录](shared/include/bf_format/swep_format.hpp)。[地图写入器](tools/baker/simmap_writer.cpp)按这些约定写包，[核心](core/src/assets/sim_map.cpp)、[Raylib](apps/viewer/viewer_session.cpp) 和 [UE 战场](ue_client/Source/BfClient/Private/BfBattlefield.cpp)用同一个 `bf_format::ParseSmap` 读 v1 和 v2 地图。
 
 | 要追踪的问题 | [核心构建目标](core/CMakeLists.txt) | 实现入口 |
 | --- | --- | --- |
-| 一步模拟改变了什么？ | `sim_core` 静态库将 Jolt 设为 `PRIVATE`。[模拟世界](core/src/sim_world.cpp)协调 `core/src/world/` 下的四个子系统。 | [物理世界](core/src/world/jolt_physics_host.cpp) · [角色移动](core/src/world/character_locomotion.cpp) · [战术规则](core/src/world/tactical_rules.cpp) · [战斗判定](core/src/world/combat_ballistics.cpp) |
+| 一步模拟改变了什么？ | `sim_core` 静态库将 Jolt 设为 `PRIVATE`。[模拟世界](core/src/world/sim_world.cpp)协调 `core/src/world/` 下的四个子系统。 | [物理世界](core/src/world/jolt_physics_host.cpp) · [角色移动](core/src/world/character_locomotion.cpp) · [战术规则](core/src/world/tactical_rules.cpp) · [战斗判定](core/src/world/combat_ballistics.cpp) |
 | 客户端怎样把一帧交给核心？ | `bf_client_runtime` 对象库把 `core/src/ffi/` 的五个模块编译一次，供 `bf_core.dll` 与 `headless_bots` 复用，源码不包含 Jolt 头文件。 | [C 入口](core/src/ffi/client_ffi_exports.cpp) · [运行时](core/src/ffi/client_runtime.cpp) · [本地对局](core/src/ffi/local_match_host.cpp) · [坐标导出](core/src/ffi/coord_export.cpp) · [热重载存取](core/src/ffi/reload_serializer.cpp) |
 
 [独服](CMakeLists.txt)直接链接 `sim_core` 和 `net_transport`。[核心 C99 头文件](core/include/sim_ffi.h)与 [UE 副本](ue_client/Source/BfClient/Public/sim_ffi_c_abi.h)逐字节一致，DLL 按[导出清单](core/bf_core.def)提供 26 个 `sim_client_*` 入口。
 
 ### 从输入到画面
 
-**Raylib** 从 [`apps/debug_viewer.cpp` 的 `RunViewer`](apps/debug_viewer.cpp) 看每帧的调用顺序。再到 `apps/viewer/` 跟踪[采集按键](apps/viewer/viewer_input.cpp) → [推进会话](apps/viewer/viewer_session.cpp) → [绘制世界](apps/viewer/viewer_world_render.cpp)和 [HUD](apps/viewer/viewer_hud.cpp)。雷达和部署总览看[战术地图](apps/viewer/viewer_tactical_map.cpp)。要看一帧里各模块共享哪些状态，打开 [viewer_state.hpp](apps/viewer/viewer_state.hpp)。
+**Raylib** 从 [`apps/viewer/debug_viewer.cpp` 的 `RunViewer`](apps/viewer/debug_viewer.cpp) 看每帧的调用顺序。再到 `apps/viewer/` 跟踪[采集按键](apps/viewer/viewer_input.cpp) → [推进会话](apps/viewer/viewer_session.cpp) → [绘制世界](apps/viewer/viewer_world_render.cpp)和 [HUD](apps/viewer/viewer_hud.cpp)。雷达和部署总览看[战术地图](apps/viewer/viewer_tactical_map.cpp)。要看一帧里各模块共享哪些状态，打开 [viewer_state.hpp](apps/viewer/viewer_state.hpp)。
 
 **UE 5.8** 由 [`ABfRenderDirectorActor`](ue_client/Source/BfClient/Public/BfRenderDirectorActor.h) 和 [`ABfFirstPersonPawn`](ue_client/Source/BfClient/Public/BfFirstPersonPawn.h) 各协调三个控制器。下表按两者的职责列出 `Private/` 里的实现。每个实现都有同名的私有头文件。
 
@@ -199,7 +199,7 @@ Invoke-RestMethod 'http://127.0.0.1:19103/api/v1/metrics' | Select-Object queued
 
 **按住 W 跟一条指令。** 在 [Pawn 的 `SampleInput`](ue_client/Source/BfClient/Private/BfFirstPersonPawn.cpp) 找 `EKeys::W`，看它怎样减去 S 的输入。[导演](ue_client/Source/BfClient/Private/BfRenderDirectorActor.cpp)把 `SetLocalInput` 转交给[会话控制器](ue_client/Source/BfClient/Private/BfCoreSessionController.cpp)，由它调用量化器填好 [SimInputCmd](core/include/sim_ffi.h)。本关卡每帧先更新导演，后更新 Pawn，所以刚采集的输入留给导演下一次更新。[SimClientRuntime::Advance](core/src/ffi/client_runtime.cpp) 累计时间够 1/60 秒才会走一步。最后到 [`UpdateVisuals`](ue_client/Source/BfClient/Private/BfFirstPersonViewModel.cpp) 搜索 `camera_position`，这里读的是换成 UE 厘米的脚底位置，相机还要加眼高。
 
-**看别人移动时**，客户端只能根据收到的快照估算中间位置。[远端插值器](core/src/remote_interpolator.cpp)保留一小段历史供画面取样。独服每秒走 60 步，通常每两步广播一次，有事件时可提前发。想看输入如何跨越 DLL 和 UDP，再看[联机时序图](docs/01_小白架构全景与阅读地图.md#端到端数据流)。
+**看别人移动时**，客户端只能根据收到的快照估算中间位置。[远端插值器](core/src/client/remote_interpolator.cpp)保留一小段历史供画面取样。独服每秒走 60 步，通常每两步广播一次，有事件时可提前发。想看输入如何跨越 DLL 和 UDP，再看[联机时序图](docs/01_小白架构全景与阅读地图.md#端到端数据流)。
 
 ### 改完内容后重新烘焙
 
@@ -262,7 +262,7 @@ python tools/baker/validate_cooked_assets.py cooked_sim_data
 .\build\headless_bots.exe --ticks 180
 ```
 
-第一行模拟 1 秒，第二行按接近实时的节奏运行 3 秒。`--fast` 只省去两步之间的等待。打开 [test_main.cpp](apps/test_main.cpp)，从 `forward_input` 跟到 `world.Step`，再对照输出。
+第一行模拟 1 秒，第二行按接近实时的节奏运行 3 秒。`--fast` 只省去两步之间的等待。打开 [test_main.cpp](apps/headless_bots/test_main.cpp)，从 `forward_input` 跟到 `world.Step`，再对照输出。
 
 | 看哪一行 | 应该看到什么 | 代码实际检查什么 |
 | --- | --- | --- |
@@ -278,12 +278,12 @@ python tools/baker/validate_cooked_assets.py cooked_sim_data
 .\build\headless_bots.exe --prediction-check
 ```
 
-1. 在 [VerifyPrediction](apps/test_main.cpp) 先看台阶、墙、30° 和 50° 斜坡，再看 `CheckRollback`。[PredictionSandbox::Step](apps/prediction_sandbox.hpp) 让上行和下行各延迟 6 步。
+1. 在 [VerifyPrediction](apps/headless_bots/test_main.cpp) 先看台阶、墙、30° 和 50° 斜坡，再看 `CheckRollback`。[PredictionSandbox::Step](apps/headless_bots/prediction_sandbox.hpp) 让上行和下行各延迟 6 步。
 2. 本机走到第 **140** 步时，服务端正处理第 **134** 步的跳跃输入。测试只把服务端角色沿 X 横推 0.5 米。到本机第 **146** 步才收到第 134 步的确认，必须回到 134，再重演 135 至 146，共 **12 步**。
-3. [ClientPredictor::Reconcile](core/src/client_predictor.cpp) 从 128 格历史中找同一步。位置误差达到 1 厘米，或建筑掩码、生命值等关键状态改变时，恢复权威状态。[SetCharacterState](core/src/sim_world.cpp) 让存活角色刷新 Jolt 接触，再用存下的指令追到当前步。
+3. [ClientPredictor::Reconcile](core/src/client/client_predictor.cpp) 从 128 格历史中找同一步。位置误差达到 1 厘米，或建筑掩码、生命值等关键状态改变时，恢复权威状态。[SetCharacterState](core/src/world/sim_world.cpp) 让存活角色刷新 Jolt 接触，再用存下的指令追到当前步。
 4. 物理位置已经纠正，显示偏移按 `exp(-20 × render_dt)` 逐帧缩小。累计偏移超过 2 米会直接清零。用 CLion 时也可打开 `.run/Prediction Check.run.xml` 配置。
 
-**窗口里的 K 为什么没反应？** K 的横推只在 [FfiSandbox](apps/ffi_sandbox.hpp) 分支生效，默认单程延迟 2 步。该分支可以用绿色本机角色和半透明红色权威角色观察差异，F2 切换权威显示。资源和接口齐全时，默认鹿特丹局由 DLL 主持。要复现实验中的 12 步，请用上面的无窗口检查。
+**窗口里的 K 为什么没反应？** K 的横推只在 [FfiSandbox](apps/viewer/ffi_sandbox.hpp) 分支生效，默认单程延迟 2 步。该分支可以用绿色本机角色和半透明红色权威角色观察差异，F2 切换权威显示。资源和接口齐全时，默认鹿特丹局由 DLL 主持。要复现实验中的 12 步，请用上面的无窗口检查。
 
 想亲眼看到 K 的效果，可以在临时目录里只放查看器和它的 DLL。查看器从程序目录的上一级查找地图，找不到就进入内置场景。下面的命令只复制程序，保留仓库原有的烘焙文件。
 
@@ -297,4 +297,4 @@ foreach ($file in $files) {
 & (Join-Path $bin.FullName 'sim_viewer.exe')
 ```
 
-继续读多人代码时，先分清账号 ID 和槽号。平台用账号保存跨局战绩，独服用槽号索引本局数组。再看[64 人测试](apps/net_64p_check.cpp)如何先预热 180 步，再统计 600 步的耗时和分配次数。为什么先预热、怎样理解“零分配”，见[术语词典](docs/02_术语白话词典与核心设计决策.md)。
+继续读多人代码时，先分清账号 ID 和槽号。平台用账号保存跨局战绩，独服用槽号索引本局数组。再看[64 人测试](apps/headless_bots/net_64p_check.cpp)如何先预热 180 步，再统计 600 步的耗时和分配次数。为什么先预热、怎样理解“零分配”，见[术语词典](docs/02_术语白话词典与核心设计决策.md)。

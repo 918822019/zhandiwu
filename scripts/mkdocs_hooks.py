@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 EXTERNAL_DOCS: Dict[str, str] = {
     "README.md": "overview/readme.md",
     "core/architecture.md": "modules/core_architecture.md",
-    "apps/viewer_guide.zh-CN.md": "modules/viewer_guide.md",
+    "apps/viewer/viewer_guide.zh-CN.md": "modules/viewer_guide.md",
     "platform/guide_zh.md": "modules/platform_guide.md",
     "platform/README.md": "modules/platform_readme.md",
     "ue_client/README.md": "modules/ue_client_readme.md",

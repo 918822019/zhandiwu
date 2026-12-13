@@ -13,7 +13,7 @@ hooks:
 watch:
   - README.md
   - core/architecture.md
-  - apps/viewer_guide.zh-CN.md
+  - apps/viewer/viewer_guide.zh-CN.md
   - platform/guide_zh.md
   - platform/README.md
   - ue_client/README.md

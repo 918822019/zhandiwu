@@ -1,6 +1,6 @@
 #pragma once
 
-#include "client_vault_hint.hpp"
+#include "client/client_vault_hint.hpp"
 #include "local_match_host.hpp"
 #include "sim/client_predictor.hpp"
 #include "sim/remote_interpolator.hpp"

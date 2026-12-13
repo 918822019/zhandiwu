@@ -1,7 +1,7 @@
 // sim_viewer 把键鼠输入交给核心，并将返回的数据画到 Raylib 窗口。
 // 初读可以先跳到文件末尾的 RunViewer，看一帧怎样从采输入、推进模拟走到画世界、画 HUD 和菜单。
 // 核心按每秒 60 步模拟。窗口按自己的速度刷新，两次刷新之间可能没有新的一步，也可能有好几步。
-#include "viewer/viewer_state.hpp"
+#include "viewer_state.hpp"
 #include "viewer_glyphs.hpp"
 
 #include <raymath.h>

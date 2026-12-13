@@ -1,15 +1,14 @@
-#pragma once
+#include "viewer_glyphs.hpp"
 
-#include "viewer_content.hpp"
-#include <raylib.h>
 #include <algorithm>
 #include <vector>
 
 namespace viewer_ui {
+namespace {
 
 // 字形就是一个字符的画法。菜单允许输入昵称，平时把 GB 2312 一级的 3755 个常用字一起装入字体。
 // 相邻的引号串由编译器拼成一个完整字符串。换行要放在两个汉字之间，保留源文件的 UTF-8 编码。
-inline constexpr char kCommonHanGlyphs[] =
+constexpr char kCommonHanGlyphs[] =
     "啊阿埃挨哎唉哀皑癌蔼矮艾碍爱隘鞍氨安俺按暗岸胺案肮昂盎凹敖熬翱袄傲奥懊澳芭捌扒叭吧笆八疤巴拔跋靶把耙坝霸罢爸白柏百摆佰败拜稗斑班搬扳般颁板版扮拌伴瓣半办绊邦帮梆榜膀绑棒磅蚌镑傍谤苞胞包褒剥"
     "薄雹保堡饱宝抱报暴豹鲍爆杯碑悲卑北辈背贝钡倍狈备惫焙被奔苯本笨崩绷甭泵蹦迸逼鼻比鄙笔彼碧蓖蔽毕毙毖币庇痹闭敝弊必辟壁臂避陛鞭边编贬扁便变卞辨辩辫遍标彪膘表鳖憋别瘪彬斌濒滨宾摈兵冰柄丙秉饼炳"
     "病并玻菠播拨钵波博勃搏铂箔伯帛舶脖膊渤泊驳捕卜哺补埠不布步簿部怖擦猜裁材才财睬踩采彩菜蔡餐参蚕残惭惨灿苍舱仓沧藏操糙槽曹草厕策侧册测层蹭插叉茬茶查碴搽察岔差诧拆柴豺搀掺蝉馋谗缠铲产阐颤昌猖"
@@ -52,7 +51,7 @@ inline constexpr char kCommonHanGlyphs[] =
     "住注祝驻抓爪拽专砖转撰赚篆桩庄装妆撞壮状椎锥追赘坠缀谆准捉拙卓桌琢茁酌啄着灼浊兹咨资姿滋淄孜紫仔籽滓子自渍字鬃棕踪宗综总纵邹走奏揍租足卒族祖诅阻组钻纂嘴醉最罪尊遵昨左佐柞做作坐座";
 
 // 自动验收只需固定文案。新增文字时把新字补入对应的引号串，标点和“·”这样的符号也要保留。
-inline constexpr char kMenuGlyphs[] =
+constexpr char kMenuGlyphs[] =
     "鹿特丹对局大厅与军械库房间列表生涯战绩设置菜单继续游戏重启离线沙盘直连地址接图门楼靶场载并开热核心耗时失败右键发射爆炸弹"
     "镜遥测退出平台账号密码登录或注册主武器突击步枪拉栓狙冲锋火箭筒分米秒伤害容保存配装尚未请。匹排队最少真人填充机寻找取消刷"
     "新正在查询写，再进行中端口暂无的上一页下前往即可加入历史后看总次胜率头占点拆近记鼠标灵敏度倍视野角关闭小随玩家旋转浮窗按"
@@ -61,16 +60,18 @@ inline constexpr char kMenuGlyphs[] =
     "主音量效反转轴帧限制语言英文道具被动技能码排行榜全服离开存档时长"
     "使依修内到半名固定将己当径所手持支满烟片版破自补雷雾缺提示错应";
 
-inline constexpr char kHudGlyphs[] =
+constexpr char kHudGlyphs[] =
     "爆头击杀命中部鹿特丹·征服模式队票米友军敌小战术地图生人存活阵亡切换至员步枪狙冲锋火箭筒站立蹲伏刺跑滑铲翻越弹秒冷却可跳"
     "跃菜单绩遥测计分板指令剩余死占点滚轮页进攻防守需要药谢跟我来平局胜利败最终数个摧毁建筑多次再一打开左键右炸重置躯干四肢近"
     "伤害回溯门楼上倒塌块移动鼠标旋转缩放横推绿色预红权威远端插值确认误差厘往返毫累演状态变化关抖已连接槽位收发拟丢包玩家载本"
     "被后复部署营据争夺控身旁者知扣除准备择快速览不用选管字改"
     "积分拆楼状态剩余生命约阵营总计最终票数";
 
+} // namespace
+
 // Raylib 需要一组 Unicode 编号。比如“鹿”在 UTF-8 中占三个字节，只能交给字体一次。
 // 每轮先取完整字符，再按解码给出的字节数移动指针，最后去重，避免多个页面重复占用字形贴图。
-inline Font LoadHudFont(const ViewerContent& content, bool interactive = true) {
+Font LoadHudFont(const ViewerContent& content, bool interactive) {
     std::vector<int> glyphs;
     glyphs.reserve(interactive ? 4300 : 600);
     for (int c = 32; c <= 126; ++c) glyphs.push_back(c);

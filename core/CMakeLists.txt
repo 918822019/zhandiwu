@@ -9,23 +9,23 @@ add_library(sim_core STATIC
     include/sim/sim_world.hpp
     include/sim/types.hpp
     include/sim/weapon_catalog.hpp
-    src/ballistic_collision.cpp
-    src/ballistic_collision.hpp
-    src/binary.hpp
-    src/deterministic_math.cpp
-    src/client_predictor.cpp
-    src/client_vault_hint.cpp
-    src/client_vault_hint.hpp
-    src/map_collision.hpp
-    src/map_data.hpp
-    src/player_presentation.hpp
-    src/remote_interpolator.cpp
-    src/sim_anim_library.cpp
-    src/sim_map.cpp
+    src/assets/binary.hpp
+    src/assets/map_collision.hpp
+    src/assets/map_data.hpp
+    src/assets/sim_anim_library.cpp
+    src/assets/sim_map.cpp
     # 静态库与链接它的 bf_core 共用同一个武器包解码器。
-    src/weapon_catalog.cpp
+    src/assets/weapon_catalog.cpp
+    src/client/client_predictor.cpp
+    src/client/client_vault_hint.cpp
+    src/client/client_vault_hint.hpp
+    src/client/player_presentation.hpp
+    src/client/remote_interpolator.cpp
+    src/math/deterministic_math.cpp
     # 世界只负责安排执行顺序。四个子系统在同一目标里使用相同的浮点和物理设置。
-    src/sim_world.cpp
+    src/world/sim_world.cpp
+    src/world/ballistic_collision.cpp
+    src/world/ballistic_collision.hpp
     src/world/jolt_physics_host.cpp
     src/world/jolt_physics_host.hpp
     src/world/character_locomotion.cpp

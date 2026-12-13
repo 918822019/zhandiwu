@@ -1,8 +1,15 @@
-#pragma once
+#include "tactical_gameplay_check.hpp"
+#include "allocation_window.hpp"
+#include "sim/sim_world.hpp"
+#include <cstdint>
+#include <iterator>
+
+namespace tactical_check {
+using sim::SimWorld;
 
 // 由战术验收入口收进同一个命名空间。各组沿不同的直线摆放，互不挡路。
 // 发起者蹲下，目标站立，保证远近命中都落在躯干，方便单独检查距离系数。
-inline bool RangeDamageCheck() {
+bool RangeDamageCheck() {
     struct Case {
         std::uint8_t weapon;
         float distance;
@@ -55,7 +62,7 @@ inline bool RangeDamageCheck() {
 }
 
 // 两名队员先后拆掉同一座门楼的两根柱子。所有人同队且关闭友伤，便于只观察落石。
-inline bool FallingPiecesCheck() {
+bool FallingPiecesCheck() {
     SimWorld world({.spawn_pos = {16.55f, 0.1f, 2}, .test_scene = true, .tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true;
@@ -105,8 +112,10 @@ inline bool FallingPiecesCheck() {
 }
 
 // 分开报告，便于失败时直接定位是哪条规则没有满足。
-inline bool TacticalDamageCheck() {
+bool TacticalDamageCheck() {
     const bool range = RangeDamageCheck();
     const bool collapse = FallingPiecesCheck();
     return range && collapse;
 }
+
+} // namespace tactical_check

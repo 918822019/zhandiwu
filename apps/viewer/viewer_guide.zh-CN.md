@@ -2,9 +2,9 @@
 
 先打开 [debug_viewer.cpp](debug_viewer.cpp)，找到文件末尾的 `RunViewer`。窗口每刷新一次，这个循环就走一遍。想知道“按了一次空格，角色为什么能跳起来”，可以按下面的顺序跟读。
 
-1. **采输入**。在 [viewer_input.cpp](viewer/viewer_input.cpp) 的 `SampleInput` 里，`CollectButtons` 把刚按下的空格记在 `pending.jump`。即使这一帧还没轮到模拟更新，按键也能留到下一帧。`ReadInputCommand` 把它写进核心认识的 `SimInputCmd`。
-2. **推进模拟**。[viewer_session.cpp](viewer/viewer_session.cpp) 的 `AdvanceGame` 把经过的秒数交给核心。核心每秒走 60 步，窗口刷新一次可能对应零步、一步或多步。看到 `submitted_input_count` 大于零，就知道核心已接收指令，可以清掉待处理的短按。
-3. **画世界**。[viewer_world_render.cpp](viewer/viewer_world_render.cpp) 的 `DrawWorld` 根据本帧的 `SimRenderView` 画场景和角色。角色编号叫槽号。比如画面里只剩 0 号和 5 号，位置数组的第二项属于 5 号。查找时用 `ViewIndex`，不能直接取数组的第六项。
+1. **采输入**。在 [viewer_input.cpp](viewer_input.cpp) 的 `SampleInput` 里，`CollectButtons` 把刚按下的空格记在 `pending.jump`。即使这一帧还没轮到模拟更新，按键也能留到下一帧。`ReadInputCommand` 把它写进核心认识的 `SimInputCmd`。
+2. **推进模拟**。[viewer_session.cpp](viewer_session.cpp) 的 `AdvanceGame` 把经过的秒数交给核心。核心每秒走 60 步，窗口刷新一次可能对应零步、一步或多步。看到 `submitted_input_count` 大于零，就知道核心已接收指令，可以清掉待处理的短按。
+3. **画世界**。[viewer_world_render.cpp](viewer_world_render.cpp) 的 `DrawWorld` 根据本帧的 `SimRenderView` 画场景和角色。角色编号叫槽号。比如画面里只剩 0 号和 5 号，位置数组的第二项属于 5 号。查找时用 `ViewIndex`，不能直接取数组的第六项。
 4. **画 HUD 和菜单**。`DrawHudAndMenu` 叠加玩家能看到的文字、状态条和按钮。画完后，`ApplyMenuAction` 才能重开对局或更换动态库。这样本帧借用的内存不会在画到一半时失效。
 
 ## 第一次打开查看器
@@ -66,18 +66,18 @@
 
 ## 改界面时从哪里入手
 
-[viewer_state.hpp](viewer/viewer_state.hpp) 列出一个窗口持有的状态。[viewer_session.hpp](viewer/viewer_session.hpp) 里的 `Session` 只活一局。新增实现文件时，把它加入根目录 CMake 的 `sim_viewer` 源码列表。
+[viewer_state.hpp](viewer_state.hpp) 列出一个窗口持有的状态。[viewer_session.hpp](viewer_session.hpp) 里的 `Session` 只活一局。新增实现文件时，把它加入根目录 CMake 的 `sim_viewer` 源码列表。
 
 | 想改什么 | 从哪里看起 |
 | --- | --- |
 | 中文字形 | [viewer_glyphs.hpp](viewer_glyphs.hpp) 的 `LoadHudFont`。把新文案所需的字和标点加进对应的固定字表。自动验收会跳过 3755 个常用汉字，固定字表需要单独覆盖画面。 |
 | 卡片、按钮、状态条 | [viewer_theme.hpp](viewer_theme.hpp) 的 `GlassCard`、`Pill`、`Progress`。颜色的第四项控制透明度。 |
-| 对局画面 | [viewer_hud.cpp](viewer/viewer_hud.cpp) 的 `DrawConquestHud` 负责征服模式，`DrawBallisticsHud` 负责门楼靶场。[TacticalDisplay](viewer/viewer_hud.hpp) 只保存下一帧还要用的数值。 |
-| 标点与部署 | [viewer_tactical_map.cpp](viewer/viewer_tactical_map.cpp) 的 `DrawObjectives` 把旗点投影到屏幕。小地图、大地图和部署总览共用 `DrawRadarField` 绘制底图。 |
-| 暂停、配装和设置 | [viewer_menu.cpp](viewer/viewer_menu.cpp) 的 `Menu::Draw` 决定显示哪一页。`MenuPanel::bounds` 同时决定控件画在哪里、鼠标点哪里生效。 |
-| 从登录到进房 | [viewer_lobby.cpp](viewer/viewer_lobby.cpp) 的 `Poll` 读取后台完成的 HTTP 请求。拿到房票或发起直连后，由会话模块的 `Enter` 建立 UDP 连接。 |
-| 声音与事件 | [viewer_feedback.cpp](viewer/viewer_feedback.cpp) 的 `UpdateFeedback` 把事件转为粒子、碎块倒计时和声音。[viewer_audio.cpp](viewer/viewer_audio.cpp) 合成 PCM 样本并控制音量与重播间隔。 |
-| 场景与角色 | [viewer_world_render.cpp](viewer/viewer_world_render.cpp) 让盒子绕自身中心旋转。斜坡由凸包顶点拼成三角形，画棱边时跳过面内对角线。镜头和地面阴影共用这些面。头盔、躯干与四肢分层绘制，阵营色来自 `factions_catalog.json`。 |
+| 对局画面 | [viewer_hud.cpp](viewer_hud.cpp) 的 `DrawConquestHud` 负责征服模式，`DrawBallisticsHud` 负责门楼靶场。[TacticalDisplay](viewer_hud.hpp) 只保存下一帧还要用的数值。 |
+| 标点与部署 | [viewer_tactical_map.cpp](viewer_tactical_map.cpp) 的 `DrawObjectives` 把旗点投影到屏幕。小地图、大地图和部署总览共用 `DrawRadarField` 绘制底图。 |
+| 暂停、配装和设置 | [viewer_menu.cpp](viewer_menu.cpp) 的 `Menu::Draw` 决定显示哪一页。`MenuPanel::bounds` 同时决定控件画在哪里、鼠标点哪里生效。 |
+| 从登录到进房 | [viewer_lobby.cpp](viewer_lobby.cpp) 的 `Poll` 读取后台完成的 HTTP 请求。拿到房票或发起直连后，由会话模块的 `Enter` 建立 UDP 连接。 |
+| 声音与事件 | [viewer_feedback.cpp](viewer_feedback.cpp) 的 `UpdateFeedback` 把事件转为粒子、碎块倒计时和声音。[viewer_audio.cpp](viewer_audio.cpp) 合成 PCM 样本并控制音量与重播间隔。 |
+| 场景与角色 | [viewer_world_render.cpp](viewer_world_render.cpp) 让盒子绕自身中心旋转。斜坡由凸包顶点拼成三角形，画棱边时跳过面内对角线。镜头和地面阴影共用这些面。头盔、躯干与四肢分层绘制，阵营色来自 `factions_catalog.json`。 |
 | 内容校验 | 会话用 `bf_format::ParseSmap` 解码地图。[viewer_content.hpp](viewer_content.hpp) 用 `bf_format::ParseSwep` 检查装备包。地图和装备的校验值都可在启动日志中查看。 |
 
 ## 容易混淆的操作
@@ -90,12 +90,12 @@
 
 | 入口 | 通过条件 |
 | --- | --- |
-| [run_udp_duel.py](../scripts/run_udp_duel.py) 的双窗口分支 | 两个窗口用 `--connect` 和 `--window-check` 直连同一独服。[ViewerWindowCheck](viewer_window_check.hpp) 回放键鼠，核对生命、建筑和重载后的进度，再检查截图能否保存。两个窗口都返回 0 才通过。 |
+| [run_udp_duel.py](../../scripts/run_udp_duel.py) 的双窗口分支 | 两个窗口用 `--connect` 和 `--window-check` 直连同一独服。[ViewerWindowCheck](viewer_window_check.hpp) 回放键鼠，核对生命、建筑和重载后的进度，再检查截图能否保存。两个窗口都返回 0 才通过。 |
 | `--startup-check` | 累计 30 帧满足适用条件。靶场检查建筑数量，战术地图检查建筑与旗点。联机还要连上独服，指定武器或走大厅时还要核对配装。自动检查跳过声音和个人设置。 |
-| [run_viewer_lobby.py](../scripts/run_viewer_lobby.py) | 大厅冒烟检查实际组合使用 `--lobby <平台地址>` 和 `--startup-check`。当前参数表没有单独的 `--lobby-smoke` 开关。查看器通过后，脚本还要等独服结束并核对数据库里的战绩。 |
-| [run_fullstack.py](../scripts/run_fullstack.py) | 两位玩家经过平台匹配，由双客户端检查程序连入独服，最后核对战绩是否写给对应账号。 |
-| [local_match_smoke.cpp](../tests/local_match_smoke.cpp) | 同一进程内检查两局。第一局查移动、开火、换弹和换人，第二局对照破坏事件和建筑状态。 |
+| [run_viewer_lobby.py](../../scripts/run_viewer_lobby.py) | 大厅冒烟检查实际组合使用 `--lobby <平台地址>` 和 `--startup-check`。当前参数表没有单独的 `--lobby-smoke` 开关。查看器通过后，脚本还要等独服结束并核对数据库里的战绩。 |
+| [run_fullstack.py](../../scripts/run_fullstack.py) | 两位玩家经过平台匹配，由双客户端检查程序连入独服，最后核对战绩是否写给对应账号。 |
+| [local_match_smoke.cpp](../../tests/local_match_smoke.cpp) | 同一进程内检查两局。第一局查移动、开火、换弹和换人，第二局对照破坏事件和建筑状态。 |
 
-[snapshot_net_transport.py](../scripts/snapshot_net_transport.py) 整理网络模块源码和阅读索引。它生成的是代码快照，和游戏中每隔几步发给客户端的世界快照用途不同。
+[snapshot_net_transport.py](../../scripts/snapshot_net_transport.py) 整理网络模块源码和阅读索引。它生成的是代码快照，和游戏中每隔几步发给客户端的世界快照用途不同。
 
 语法检查只检查源码能否被解析。窗口截图、联网握手、热重载和数据库结算都需要实际运行相应程序才能验证。

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "tactical_rules.hpp"
-#include "../ballistic_collision.hpp"
+#include "ballistic_collision.hpp"
 
 namespace sim::world_detail {
 

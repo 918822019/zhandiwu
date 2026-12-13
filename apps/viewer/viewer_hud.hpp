@@ -1,7 +1,7 @@
 #pragma once
 
 // HUD 的公共数据和入口。跨帧的提示只存数值副本，不能长期保留核心提供的视图指针。
-#include "../viewer_theme.hpp"
+#include "viewer_theme.hpp"
 #include "bf_format/smap_format.hpp"
 #include "sim/types.hpp"
 #include "sim_ffi.h"

@@ -1,10 +1,21 @@
-#pragma once
+#include "tactical_gameplay_check.hpp"
+#include "allocation_window.hpp"
+#include "sim/client_predictor.hpp"
+#include "sim/sim_world.hpp"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdio>
+#include <cstdint>
+
+namespace tactical_check {
+using sim::SimWorld;
 
 // 由 tactical_gameplay_check.hpp 引入。每组先创建世界，再开始统计，连配置、步进和读取结果一起检查。
 constexpr std::uint16_t kUseGadget = SIM_BTN_FIRE_EXPLOSIVE;
 
 // 环内最早的确认只能重算后面的 127 步。这里另外在环外保存起点，完整重放 128 条指令。
-inline bool FullPredictionRingCheck() {
+bool FullPredictionRingCheck() {
     SimWorld local({.tactical_gameplay = true});
     bool pass = local.ConfigureSlotLoadout(0, 2, 1 | 8);
     sim::ClientPredictor predictor(local);
@@ -46,7 +57,7 @@ inline bool FullPredictionRingCheck() {
     return Report("Full prediction ring with perks", pass && TrackedAllocations() == 0);
 }
 
-inline bool LoadoutPerksCheck() {
+bool LoadoutPerksCheck() {
     SimWorld world({.tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true;
@@ -86,7 +97,7 @@ inline bool LoadoutPerksCheck() {
     return Report("Loadout limits, fast reload, sprint and quick regeneration", pass && TrackedAllocations() == 0);
 }
 
-inline bool ArmorCheck() {
+bool ArmorCheck() {
     SimWorld world({.test_scene = true, .tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true;
@@ -122,7 +133,7 @@ inline bool ArmorCheck() {
     return Report("Flak armor against splash and falling pieces", pass && TrackedAllocations() == 0);
 }
 
-inline bool MedkitCheck() {
+bool MedkitCheck() {
     SimWorld world({.tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true;
@@ -170,7 +181,7 @@ inline bool MedkitCheck() {
     return Report("Medkit, held input and primary trigger", pass && TrackedAllocations() == 0);
 }
 
-inline bool AmmoCrateCheck() {
+bool AmmoCrateCheck() {
     SimWorld world({.tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true;
@@ -207,7 +218,7 @@ inline bool AmmoCrateCheck() {
 }
 
 // 一枚先碰墙再落地，另一枚在门楼前直接碰到对手。两条路线相隔二十米，事件可按来源区分。
-inline bool FragGrenadeCheck() {
+bool FragGrenadeCheck() {
     SimWorld world({.test_scene = true, .tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true, arcing = false, wall_bounce = false, floor_bounce = false;
@@ -265,7 +276,7 @@ inline bool FragGrenadeCheck() {
 }
 
 // 0 号在原点投烟，1 号电脑与 3 号敌人各离原点八米。两人都在烟外，只有视线穿过烟雾。
-inline bool SmokeGrenadeCheck() {
+bool SmokeGrenadeCheck() {
     SimWorld world({.tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true;
@@ -309,3 +320,5 @@ inline bool SmokeGrenadeCheck() {
                 landed, resumed, smoke_events, TrackedAllocations());
     return Report("Smoke, bot visibility and cooldown", pass && TrackedAllocations() == 0);
 }
+
+} // namespace tactical_check

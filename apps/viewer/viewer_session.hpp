@@ -1,7 +1,7 @@
 #pragma once
 
 // 会话持有地图、动态库和网络连接。其他模块每帧只借用一次渲染视图。
-#include "../ffi_sandbox.hpp"
+#include "ffi_sandbox.hpp"
 #include "core_dll_hot_reloader.hpp"
 #include "udp_client_link.hpp"
 #include "bf_format/smap_format.hpp"

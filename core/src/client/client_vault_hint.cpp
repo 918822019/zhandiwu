@@ -1,5 +1,5 @@
 #include "client_vault_hint.hpp"
-#include "map_collision.hpp"
+#include "assets/map_collision.hpp"
 #include "world/character_locomotion.hpp"
 
 #include <Jolt/Math/Trigonometry.h>

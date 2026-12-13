@@ -2,7 +2,7 @@
 // --prediction-check 通过延迟沙盘验证地形表现、预测回滚与历史边界。
 #include "sim/sim_world.hpp"
 #include "prediction_sandbox.hpp"
-#include "headless_bots/tactical_gameplay_check.hpp"
+#include "tactical_gameplay_check.hpp"
 
 #include <algorithm>
 #include <bit>

@@ -13,7 +13,7 @@
 #include "viewer_menu.hpp"
 #include "viewer_world_render.hpp"
 #include "viewer_feedback.hpp"
-#include "../viewer_window_check.hpp"
+#include "viewer_window_check.hpp"
 
 namespace viewer {
 

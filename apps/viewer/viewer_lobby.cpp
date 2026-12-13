@@ -1,7 +1,7 @@
 // 大厅客户端只接触 HTTP 数据。入场票交给会话模块，再由它建立 UDP 连接。
 #include "viewer_lobby.hpp"
 
-#include "../room_control.hpp"
+#include "room_control.hpp"
 
 #include <algorithm>
 #include <array>

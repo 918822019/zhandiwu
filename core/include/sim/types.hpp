@@ -22,27 +22,27 @@ struct Vec3 {
 
 // 这是 Jolt 接触查询的精简结果。角色可能贴在过陡斜面或障碍上，也可能完全悬空；仅看 Y 坐标无法判断能否起跳。
 enum class GroundStatus : std::uint8_t {
-    OnGround = 0,
-    OnSteepGround = 1,
-    NotSupported = 2,
-    InAir = 3
+    OnGround = 0,      // 稳稳站在可通行坡度内，具备有效脚底支撑，可正常移动与起跳
+    OnSteepGround = 1, // 接触过陡斜面（坡角超限），站不稳会下滑且无法正常起跳
+    NotSupported = 2,  // 发生碰撞接触但不属于脚底支撑面（如侧面擦墙），不算落地
+    InAir = 3          // 完全悬空无支撑，处于下落或跳跃腾空状态
 };
 
 /// 单个物理帧结束时的角色快照。position 是胶囊脚底的世界坐标，单位为米。
 /// linear_velocity 的单位为 m/s。回写快照时，接地与支撑状态由碰撞查询重建。
 struct CharacterState {
-    std::uint64_t tick = 0;
-    Vec3 position{};
-    Vec3 linear_velocity{};
-    GroundStatus ground_status = GroundStatus::InAir;
-    bool is_supported = false;
-    bool active = true;
-    std::uint8_t health = 100;
-    bool crouched = false;
-    std::uint16_t yaw_q16 = 0;
-    std::uint16_t respawn_timer_ticks = 0;
-    std::uint16_t pitch_q16 = 0;
-    SimTacticalState tactical{};
+    std::uint64_t tick = 0;                           // 当前已完成的 60Hz 物理帧号
+    Vec3 position{};                                  // 角色胶囊体脚底最低点的世界坐标 (m)
+    Vec3 linear_velocity{};                           // 角色当前三维线速度 (m/s)
+    GroundStatus ground_status = GroundStatus::InAir; // 当前接地状态（平地/陡坡/无支撑/悬空）
+    bool is_supported = false;                        // 当前是否受到有效的脚底支撑力
+    bool active = true;                               // 该槽位是否激活（区分 64 人池中的有效角色与空槽）
+    std::uint8_t health = 100;                        // 生命值（0..100，归零判定死亡）
+    bool crouched = false;                            // 是否处于蹲伏姿态（决定站/蹲胶囊体高度与移速）
+    std::uint16_t yaw_q16 = 0;                        // 量化后的水平偏航角（0..65535 映射 [0, 360) 度）
+    std::uint16_t respawn_timer_ticks = 0;            // 死亡后的重生倒计时（单位：60Hz 物理帧数，如 180 帧 = 3 秒）
+    std::uint16_t pitch_q16 = 0;                      // 量化后的上下俯仰角（16 位定点数编码）
+    SimTacticalState tactical{};                      // 角色战术扩展状态（集中存放武器配装、滑铲、翻越等状态）
 };
 
 // 角色移动用胶囊体作碰撞外形。总高由中间圆柱的全高和两端半球组成；spawn_pos 对应脚底。

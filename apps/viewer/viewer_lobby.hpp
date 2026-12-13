@@ -2,7 +2,7 @@
 
 // 大厅数据通道。后台一次只跑一个 HTTP 请求，所有按钮状态和返回数据都由窗口线程在 Poll 中更新。
 // 如果想跟着走一遍自动匹配，可以依次读 Login、Save、Find、ReadTicket。
-#include "../viewer_content.hpp"
+#include "viewer_content.hpp"
 #include <chrono>
 #include <cstddef>
 #include <cstdint>

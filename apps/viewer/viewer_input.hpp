@@ -1,7 +1,7 @@
 #pragma once
 
 // 输入只负责把本帧键鼠转换为命令，核心接收后才清除短按。
-#include "../viewer_content.hpp"
+#include "viewer_content.hpp"
 #include <numbers>
 #include <optional>
 

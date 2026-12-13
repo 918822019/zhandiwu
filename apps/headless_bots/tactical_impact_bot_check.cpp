@@ -1,7 +1,15 @@
-#pragma once
+#include "tactical_gameplay_check.hpp"
+#include "allocation_window.hpp"
+#include "sim/sim_world.hpp"
+#include <array>
+#include <cmath>
+#include <cstdint>
+
+namespace tactical_check {
+using sim::SimWorld;
 
 // 由 tactical_gameplay_check.hpp 在测试命名空间内引入，复用其中的矮墙地图和结果输出。
-inline bool RocketAndPitchCheck() {
+bool RocketAndPitchCheck() {
     SimWorld world({.test_scene = true, .tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     unsigned direct_hits = 0;
@@ -58,7 +66,7 @@ inline bool RocketAndPitchCheck() {
                   pass && direct_hits == 1 && explosion && upward && TrackedAllocations() == 0);
 }
 
-inline bool BotDefenseAndSightCheck() {
+bool BotDefenseAndSightCheck() {
     SimWorld world({.test_scene = true, .tactical_gameplay = true});
     SimWorld::PlayerInputs inputs{};
     bool pass = true;
@@ -104,7 +112,7 @@ inline bool BotDefenseAndSightCheck() {
     return Report("Bot cover, flag defense and elevated target", pass && TrackedAllocations() == 0);
 }
 
-inline bool BotVaultCheck() {
+bool BotVaultCheck() {
     const auto map = VaultMap();
     SimWorld world({.tactical_gameplay = true}, map);
     SimWorld high({.spawn_pos = {-4, 0.1f, 6.5f}, .test_scene = true, .tactical_gameplay = true});
@@ -133,9 +141,11 @@ inline bool BotVaultCheck() {
     return Report("Bot vault and high wall detour", pass && vaulted && TrackedAllocations() == 0);
 }
 
-inline bool ImpactAndBotChecks() {
+bool ImpactAndBotChecks() {
     const bool impacts = RocketAndPitchCheck();
     const bool defense = BotDefenseAndSightCheck();
     const bool vault = BotVaultCheck();
     return impacts && defense && vault;
 }
+
+} // namespace tactical_check

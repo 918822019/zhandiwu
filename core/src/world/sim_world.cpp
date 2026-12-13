@@ -1,7 +1,7 @@
 // 从 StepServer 看服务端一帧的顺序。这里只安排各子系统何时运行，并实现对外的 SimWorld 接口。
 #include "sim/sim_world.hpp"
-#include "world/combat_ballistics.hpp"
-#include "player_presentation.hpp"
+#include "combat_ballistics.hpp"
+#include "client/player_presentation.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -75,14 +75,18 @@ void SimWorld::StepServer(const PlayerInputs& inputs) {
     // 每步只扫一遍完整槽表。倒地的人还要处理部署，所以活跃名单比存活名单多。
     std::array<std::uint8_t, kMaxPlayers> active_slots, alive_slots;
     std::size_t active_count = 0, alive_count = 0;
+    // 按槽号收集本帧参与模拟的角色；固定遍历顺序保证服务端与重放一致。
     for (std::size_t id = 0; id < kMaxPlayers; ++id) {
         const auto& state = impl_->slots[id].state;
+        // 非活跃槽位不参与后续部署、移动、战斗或战术结算。
         if (!state.active) continue;
         active_slots[active_count++] = std::uint8_t(id);
+        // 血量大于零时才加入存活名单；倒地的角色仍保留在活跃名单中。
         if (state.health) alive_slots[alive_count++] = std::uint8_t(id);
     }
     const world_detail::SlotList active{active_slots.data(), active_count};
     const auto alive = [&] { return world_detail::SlotList{alive_slots.data(), alive_count}; };
+    // 第零服帧只保存初始状态，供本帧开始前的零帧回溯使用。
     if (impl_->server_tick == 0) {
         impl_->combat.RecordHistory(0);
     }
@@ -90,6 +94,7 @@ void SimWorld::StepServer(const PlayerInputs& inputs) {
     impl_->combat.BeginTick();
     impl_->physics.BeginTick();
     PlayerInputs effective = inputs;
+    // 战术玩法会根据战场状态修正输入，但普通玩法直接沿用原始输入。
     if (impl_->config.tactical_gameplay) {
         impl_->tactics.PrepareTacticalInputs(inputs, effective, impl_->combat.Weapons(),
                                              active, alive(), impl_->combat.Smoke());
@@ -98,11 +103,13 @@ void SimWorld::StepServer(const PlayerInputs& inputs) {
     // 槽号顺序也是模拟规则的一部分。固定顺序使服务器和重放以相同次序看到其他角色的位置。
     // 一边移动一边更新存活名单。这样本步复活的角色也会参与命中和占点判定。
     alive_count = 0;
+    // 沿固定槽号顺序依次处理部署、移动、射击，避免系统间出现非确定性。
     for (const auto slot_id : active) {
         auto& slot = impl_->slots[slot_id];
         // 先看这一步开始时角色是否存活。同一次确认只能复活或申请重部署，不能两件事都做。
         const auto& input = effective[slot_id];
         impl_->StepDeployment(slot_id, input);
+        // 部署或复活成功后才进入本帧的移动和射击逻辑。
         if (slot.state.health > 0) {
             alive_slots[alive_count++] = slot_id;
             impl_->slots.StepSlot(slot, input, tick);
@@ -112,9 +119,11 @@ void SimWorld::StepServer(const PlayerInputs& inputs) {
     // 当前帧姿态也可用于零帧回溯。击杀在弹道结算时同步失效该行记录。
     impl_->combat.RecordHistory(tick);
     impl_->combat.StepProjectiles(alive());
+    // 战术状态只在战术玩法启用时收尾结算。
     if (impl_->config.tactical_gameplay) {
         impl_->tactics.FinishTick(inputs, active, alive());
     }
+    // 地形发生变化时刷新接触，并重新记录包含刷新结果的新历史帧。
     if (!impl_->physics.DestructionDiffs().empty()) {
         // 地形改变后要刷新角色的接触，历史也要保存刷新后的状态。
         impl_->slots.RefreshLiveContacts();
