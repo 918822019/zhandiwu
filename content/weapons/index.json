@@ -1,0 +1,12 @@
+{
+  "weapons": [
+    "00_assault_rifle.json",
+    "01_bolt_sniper.json",
+    "02_submachine_gun.json",
+    "03_rocket_launcher.json",
+    "04_lmg_support.json",
+    "05_dmr_marksman.json",
+    "06_carbine_cqb.json",
+    "07_trench_shotgun.json"
+  ]
+}

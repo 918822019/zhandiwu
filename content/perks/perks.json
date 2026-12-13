@@ -1,0 +1,40 @@
+{
+  "perks": [
+    {
+      "bit": 0,
+      "mask": 1,
+      "slug": "fast_reload",
+      "name_zh": "快速换弹",
+      "name_en": "Fast Reload",
+      "summary_zh": "缩短换弹时间。",
+      "summary_en": "Reduces reload time."
+    },
+    {
+      "bit": 1,
+      "mask": 2,
+      "slug": "flak_armor",
+      "name_zh": "防爆护甲",
+      "name_en": "Flak Armor",
+      "summary_zh": "减少受到的爆炸伤害。",
+      "summary_en": "Reduces incoming blast damage."
+    },
+    {
+      "bit": 2,
+      "mask": 4,
+      "slug": "quick_regen",
+      "name_zh": "快速恢复",
+      "name_en": "Quick Regen",
+      "summary_zh": "受伤后更快恢复生命值。",
+      "summary_en": "Speeds up health recovery after taking damage."
+    },
+    {
+      "bit": 3,
+      "mask": 8,
+      "slug": "sprint_boost",
+      "name_zh": "疾行突击",
+      "name_en": "Sprint Boost",
+      "summary_zh": "提高冲刺速度。",
+      "summary_en": "Increases sprint speed."
+    }
+  ]
+}

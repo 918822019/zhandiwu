@@ -1,0 +1,36 @@
+{
+  "gadgets": [
+    {
+      "id": 0,
+      "slug": "medkit",
+      "name_zh": "医疗包",
+      "name_en": "Medkit",
+      "summary_zh": "为队友恢复生命值。",
+      "summary_en": "Restores health to teammates."
+    },
+    {
+      "id": 1,
+      "slug": "ammo_crate",
+      "name_zh": "弹药箱",
+      "name_en": "Ammo Crate",
+      "summary_zh": "为队友补充弹药。",
+      "summary_en": "Resupplies teammates with ammo."
+    },
+    {
+      "id": 2,
+      "slug": "frag_grenade",
+      "name_zh": "破片手雷",
+      "name_en": "Frag Grenade",
+      "summary_zh": "爆炸时对范围内的角色造成伤害。",
+      "summary_en": "Deals damage to players in the blast area."
+    },
+    {
+      "id": 3,
+      "slug": "smoke_grenade",
+      "name_zh": "烟雾弹",
+      "name_en": "Smoke Grenade",
+      "summary_zh": "产生一团烟雾，暂时遮挡视线。",
+      "summary_en": "Creates a cloud of smoke that briefly obscures vision."
+    }
+  ]
+}

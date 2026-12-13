@@ -1,0 +1,56 @@
+{
+  "format": "MAPS_MANIFEST v1",
+  "default_map_id": "rotterdam_greybox",
+  "maps": [
+    {
+      "map_id": "rotterdam_greybox",
+      "name_zh": "鹿特丹港区",
+      "name_en": "Rotterdam Harbor",
+      "description_zh": "运河两岸与三座桥梁交汇的城区征服战场",
+      "description_en": "Urban canal conquest sector across three bridges",
+      "theme_id": "rotterdam_harbor",
+      "default_mode": "conquest_standard",
+      "smap_v2_path": "maps/rotterdam_greybox.simmap",
+      "metadata_json_path": "maps/rotterdam_greybox.json",
+      "legacy_v1_path": "rotterdam_greybox.simmap",
+      "crc64_v2": "0123456789abcdef",
+      "crc64_v1": "1220a8a3b0313eac",
+      "flag_count": 3,
+      "building_count": 4,
+      "static_count": 17,
+      "flags": [
+        { "name": "A", "center_sim_m": [-11.5, 0.0, -10.5], "radius_m": 6.0 },
+        { "name": "B", "center_sim_m": [0.0, 0.0, 0.0], "radius_m": 6.0 },
+        { "name": "C", "center_sim_m": [14.5, 0.0, 12.0], "radius_m": 6.0 }
+      ],
+      "spawns": [
+        { "team": 0, "center_sim_m": [-26.0, 0.0, -32.0], "half_extent_sim_m": [4.5, 1.0, 3.5] },
+        { "team": 1, "center_sim_m": [26.0, 0.0, 32.0], "half_extent_sim_m": [4.5, 1.0, 3.5] }
+      ]
+    },
+    {
+      "map_id": "proving_ground",
+      "name_zh": "训练场",
+      "name_en": "Proving Ground",
+      "description_zh": "供两队争夺单个据点的小型训练场",
+      "description_en": "Compact training area with one objective",
+      "theme_id": "training_range",
+      "default_mode": "conquest_standard",
+      "smap_v2_path": "maps/proving_ground.simmap",
+      "metadata_json_path": "maps/proving_ground.json",
+      "legacy_v1_path": "",
+      "crc64_v2": "fedcba9876543210",
+      "crc64_v1": "",
+      "flag_count": 1,
+      "building_count": 0,
+      "static_count": 1,
+      "flags": [
+        { "name": "A", "center_sim_m": [0.0, 0.0, 0.0], "radius_m": 6.0 }
+      ],
+      "spawns": [
+        { "team": 0, "center_sim_m": [-15.0, 0.0, 0.0], "half_extent_sim_m": [2.0, 1.0, 2.0] },
+        { "team": 1, "center_sim_m": [15.0, 0.0, 0.0], "half_extent_sim_m": [2.0, 1.0, 2.0] }
+      ]
+    }
+  ]
+}

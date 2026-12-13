@@ -1,0 +1,28 @@
+{
+  "map_id": "proving_ground",
+  "name_zh": "港口靶场",
+  "name_en": "Coastal Proving Ground",
+  "description_zh": "三个据点斜穿港区训练场。沿矮墙翻越前进，或从外侧台阶登上两座可破坏的哨楼。",
+  "description_en": "Three objectives cross a harbor training yard. Vault the low walls or climb the outer stairs to the two destructible lookout posts.",
+  "theme_id": "training_range",
+  "default_mode": "conquest_standard",
+  "legacy_v1_path": "",
+  "local_spawns_sim_m": [
+    { "team": 0, "pos_sim_m": [-1.5, 0.1, -28] },
+    { "team": 1, "pos_sim_m": [1.5, 0.1, 28] },
+    { "team": 0, "pos_sim_m": [1.5, 0.1, -28] },
+    { "team": 1, "pos_sim_m": [-1.5, 0.1, 28] },
+    { "team": 0, "pos_sim_m": [-4.5, 0.1, -28] },
+    { "team": 1, "pos_sim_m": [4.5, 0.1, 28] },
+    { "team": 0, "pos_sim_m": [4.5, 0.1, -28] },
+    { "team": 1, "pos_sim_m": [-4.5, 0.1, 28] },
+    { "team": 0, "pos_sim_m": [-1.5, 0.1, -31] },
+    { "team": 1, "pos_sim_m": [1.5, 0.1, 31] },
+    { "team": 0, "pos_sim_m": [1.5, 0.1, -31] },
+    { "team": 1, "pos_sim_m": [-1.5, 0.1, 31] },
+    { "team": 0, "pos_sim_m": [-4.5, 0.1, -31] },
+    { "team": 1, "pos_sim_m": [4.5, 0.1, 31] },
+    { "team": 0, "pos_sim_m": [4.5, 0.1, -31] },
+    { "team": 1, "pos_sim_m": [-4.5, 0.1, 31] }
+  ]
+}

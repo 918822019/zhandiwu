@@ -1,0 +1,12 @@
+{
+  "id": "conquest_blitz",
+  "name_zh": "快速征服",
+  "name_en": "Blitz Conquest",
+  "starting_tickets": 100,
+  "capture_radius_m": 6.0,
+  "bleed_interval_ticks": 60,
+  "respawn_ticks": 120,
+  "redeploy_ticks": 60,
+  "squad_size": 4,
+  "friendly_fire": false
+}

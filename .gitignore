@@ -1,0 +1,62 @@
+# Build outputs
+build/
+out/
+cmake-build-*/
+dist/
+archive/
+bin/
+obj/
+*.obj.tmp
+
+# IDE / editor
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+*.swp
+.DS_Store
+Thumbs.db
+
+# Unreal Engine generated
+ue_client/Binaries/
+ue_client/Intermediate/
+ue_client/DerivedDataCache/
+ue_client/Saved/
+ue_client/Build/Receipts/
+ue_client/Plugins/*/Binaries/
+ue_client/Plugins/*/Intermediate/
+
+# Compiled binaries / debug symbols
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.pak
+*.ucas
+*.utoc
+
+# Runtime data / logs / temp
+platform/platform.sqlite3*
+platform/bin/
+platform/tests/m1-*/
+platform/tests/demo-*.sqlite3*
+*.log
+*.tmp
+viewer_settings.ini
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# MkDocs output
+site/
+# Large source art / third-party samples (keep repo < 100MB)
+third_party/raylib/examples/
+third_party/raylib/projects/

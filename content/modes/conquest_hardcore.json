@@ -1,0 +1,12 @@
+{
+  "id": "conquest_hardcore",
+  "name_zh": "硬核征服",
+  "name_en": "Hardcore Conquest",
+  "starting_tickets": 150,
+  "capture_radius_m": 6.0,
+  "bleed_interval_ticks": 45,
+  "respawn_ticks": 180,
+  "redeploy_ticks": 60,
+  "squad_size": 4,
+  "friendly_fire": true
+}

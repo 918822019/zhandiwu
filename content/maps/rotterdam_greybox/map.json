@@ -1,0 +1,28 @@
+{
+  "map_id": "rotterdam_greybox",
+  "name_zh": "鹿特丹港区",
+  "name_en": "Rotterdam Harbor",
+  "description_zh": "运河两岸与三座桥梁交汇的城区征服战场",
+  "description_en": "Urban canal conquest sector across three bridges",
+  "theme_id": "rotterdam_harbor",
+  "default_mode": "conquest_standard",
+  "legacy_v1_path": "rotterdam_greybox.simmap",
+  "local_spawns_sim_m": [
+    { "team": 0, "pos_sim_m": [-16, 0.1, -26] },
+    { "team": 1, "pos_sim_m": [12, 0.1, 18] },
+    { "team": 0, "pos_sim_m": [-13, 0.1, -23] },
+    { "team": 1, "pos_sim_m": [15, 0.1, 18] },
+    { "team": 0, "pos_sim_m": [-15, 0.1, -21] },
+    { "team": 1, "pos_sim_m": [12, 0.1, 21] },
+    { "team": 0, "pos_sim_m": [-18, 0.1, -20] },
+    { "team": 1, "pos_sim_m": [9, 0.1, 17] },
+    { "team": 0, "pos_sim_m": [-9, 0.1, -12] },
+    { "team": 1, "pos_sim_m": [8, 0.1, 10] },
+    { "team": 0, "pos_sim_m": [-6, 0.1, -12] },
+    { "team": 1, "pos_sim_m": [6, 0.1, 11] },
+    { "team": 0, "pos_sim_m": [-8, 0.1, -15] },
+    { "team": 1, "pos_sim_m": [8, 0.1, 13] },
+    { "team": 0, "pos_sim_m": [-5, 0.1, -15] },
+    { "team": 1, "pos_sim_m": [6, 0.1, 14] }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format": "FACTIONS_CATALOG v1",
+  "factions": [
+    {
+      "team_id": 0,
+      "slug": "blue",
+      "name_zh": "蓝方",
+      "name_en": "Blue",
+      "uniform_rgb": [40, 52, 80],
+      "accent_rgb": [30, 170, 245],
+      "signal_rgb": [64, 160, 255],
+      "squad_callsigns_zh": ["蓝鲸", "海豚"],
+      "squad_callsigns_en": ["Whale", "Dolphin"],
+      "default_weapon_id": 0
+    },
+    {
+      "team_id": 1,
+      "slug": "red",
+      "name_zh": "红方",
+      "name_en": "Red",
+      "uniform_rgb": [100, 42, 33],
+      "accent_rgb": [240, 64, 35],
+      "signal_rgb": [255, 80, 70],
+      "squad_callsigns_zh": ["赤狐", "猎鹰"],
+      "squad_callsigns_en": ["Fox", "Falcon"],
+      "default_weapon_id": 4
+    }
+  ]
+}

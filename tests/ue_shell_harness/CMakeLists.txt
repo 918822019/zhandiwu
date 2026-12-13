@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.20)
+project(BfShellHarness LANGUAGES C CXX)
+if(NOT MSVC)
+    message(FATAL_ERROR "The Module 4 harness requires MSVC on Windows.")
+endif()
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreadedDLL)
+# 这个独立测试直接编译 UE 外壳中可独立运行的桥接代码，通过 Windows 动态库接口驱动它，不需要启动编辑器。
+set(SHELL_DIR "${CMAKE_CURRENT_LIST_DIR}/../../ue_client/Source/BfClient")
+# 用同一份测试代码构建两种核心 DLL。第二个额外提供可选 UI 接口，从而分别验证接口缺省和可用时的桥接行为。
+add_library(bf_core_test SHARED mock_core.cpp)
+add_library(bf_core_test_ui SHARED mock_core.cpp)
+target_compile_definitions(bf_core_test_ui PRIVATE BF_MOCK_UI_EXTENSIONS)
+foreach(mock_target IN ITEMS bf_core_test bf_core_test_ui)
+    target_include_directories(${mock_target} PRIVATE "${SHELL_DIR}/Public")
+    target_compile_options(${mock_target} PRIVATE /W4 /utf-8)
+    set_target_properties(${mock_target} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+endforeach()
+add_executable(test_ue_shell_harness test_ue_shell_harness.cpp abi_c99.c
+    "${SHELL_DIR}/Private/BfShellCoreBridge.cpp")
+target_include_directories(test_ue_shell_harness PRIVATE "${SHELL_DIR}/Public")
+target_compile_definitions(test_ue_shell_harness PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_compile_options(test_ue_shell_harness PRIVATE /W4 /utf-8)
+set_property(TARGET test_ue_shell_harness PROPERTY C_STANDARD 99)
+add_dependencies(test_ue_shell_harness bf_core_test bf_core_test_ui)
+enable_testing()
+# CTest 把对应 DLL 的构建路径传给同一个测试程序。两次都使用模拟核心，带 --ui-extras 的一轮还会验证可选接口。
+add_test(NAME ue_shell_144hz COMMAND test_ue_shell_harness --dll-path "$<TARGET_FILE:bf_core_test>" --mock)
+add_test(NAME ue_shell_ui_144hz COMMAND test_ue_shell_harness --dll-path "$<TARGET_FILE:bf_core_test_ui>" --mock --ui-extras)
+# 测试 DLL 总可用；只有发现主工程先前构建的真实 bf_core.dll 时，才额外注册真实核心的用例。
+set(REAL_CORE "${CMAKE_CURRENT_LIST_DIR}/../../build/bf_core.dll")
+find_path(BF_CORE_RUNTIME_DIR NAMES libstdc++-6.dll
+    HINTS "$ENV{BF_CORE_DEPENDENCY_DIR}" "C:/msys64/mingw64/bin" "C:/msys64/ucrt64/bin"
+    DOC "Directory containing optional MinGW runtime DLL dependencies")
+if(BF_CORE_RUNTIME_DIR)
+    target_compile_definitions(test_ue_shell_harness PRIVATE BF_TEST_DEPENDENCY_DIR=L"${BF_CORE_RUNTIME_DIR}")
+endif()
+if(EXISTS "${REAL_CORE}")
+    add_test(NAME ue_shell_real_core COMMAND test_ue_shell_harness --dll-path "${REAL_CORE}")
+endif()

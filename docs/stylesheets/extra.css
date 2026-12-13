@@ -1,0 +1,19 @@
+/* 文档站排版微调：优化中文阅读行高、Mermaid 图表居中与源码预览宽度 */
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.72;
+}
+
+.md-typeset .mermaid {
+  text-align: center;
+  margin: 1.2rem 0;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.74rem;
+}
+
+/* 卡片网格中的链接靠底对齐，视觉更整齐 */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.5rem;
+}

@@ -1,0 +1,28 @@
+{
+  "map_id": "trench_outpost",
+  "name_zh": "战壕前哨",
+  "name_en": "Trench Outpost",
+  "description_zh": "穿过之字形战壕，攻守东西碉堡内的 A、D 据点，或沿坡道登上中央观察台，俯瞰南北两处露天据点 B、C。",
+  "description_en": "Fight for four points along zigzag trenches. Hold A and D inside the bunkers or climb the central lookout above the open ground at B and C.",
+  "theme_id": "training_range",
+  "default_mode": "conquest_standard",
+  "legacy_v1_path": "",
+  "local_spawns_sim_m": [
+    { "team": 0, "pos_sim_m": [-1.6, 0.1, -43] },
+    { "team": 1, "pos_sim_m": [1.6, 0.1, 43] },
+    { "team": 0, "pos_sim_m": [1.6, 0.1, -43] },
+    { "team": 1, "pos_sim_m": [-1.6, 0.1, 43] },
+    { "team": 0, "pos_sim_m": [-4.8, 0.1, -43] },
+    { "team": 1, "pos_sim_m": [4.8, 0.1, 43] },
+    { "team": 0, "pos_sim_m": [4.8, 0.1, -43] },
+    { "team": 1, "pos_sim_m": [-4.8, 0.1, 43] },
+    { "team": 0, "pos_sim_m": [-1.6, 0.1, -47] },
+    { "team": 1, "pos_sim_m": [1.6, 0.1, 47] },
+    { "team": 0, "pos_sim_m": [1.6, 0.1, -47] },
+    { "team": 1, "pos_sim_m": [-1.6, 0.1, 47] },
+    { "team": 0, "pos_sim_m": [-4.8, 0.1, -47] },
+    { "team": 1, "pos_sim_m": [4.8, 0.1, 47] },
+    { "team": 0, "pos_sim_m": [4.8, 0.1, -47] },
+    { "team": 1, "pos_sim_m": [-4.8, 0.1, 47] }
+  ]
+}

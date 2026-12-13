@@ -1,0 +1,169 @@
+{
+  "default_map_id": "rotterdam_greybox",
+  "format": "MAPS_MANIFEST v1",
+  "maps": [{
+    "building_count": 4,
+    "crc64_v1": "1220a8a3b0313eac",
+    "crc64_v2": "237afe2fa043f232",
+    "default_mode": "conquest_standard",
+    "description_en": "Urban canal conquest sector across three bridges",
+    "description_zh": "运河两岸与三座桥梁交汇的城区征服战场",
+    "flag_count": 3,
+    "flags": [{
+      "center_sim_m": [-11.5, 0, -10.5],
+      "name": "A",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [0, 0, 0],
+      "name": "B",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [14.5, 0, 12],
+      "name": "C",
+      "radius_m": 6
+    }],
+    "legacy_v1_path": "rotterdam_greybox.simmap",
+    "map_id": "rotterdam_greybox",
+    "metadata_json_path": "maps/rotterdam_greybox.json",
+    "name_en": "Rotterdam Harbor",
+    "name_zh": "鹿特丹港区",
+    "smap_v2_path": "maps/rotterdam_greybox.simmap",
+    "spawns": [{
+      "center_sim_m": [-26, 0, -32],
+      "half_extent_sim_m": [4.5, 1, 3.5],
+      "team": 0
+    }, {
+      "center_sim_m": [26, 0, 32],
+      "half_extent_sim_m": [4.5, 1, 3.5],
+      "team": 1
+    }],
+    "static_count": 17,
+    "theme_id": "rotterdam_harbor"
+  }, {
+    "building_count": 2,
+    "crc64_v1": "",
+    "crc64_v2": "c23fe94b129de74c",
+    "default_mode": "conquest_standard",
+    "description_en": "Three objectives cross a harbor training yard. Vault the low walls or climb the outer stairs to the two destructible lookout posts.",
+    "description_zh": "三个据点斜穿港区训练场。沿矮墙翻越前进，或从外侧台阶登上两座可破坏的哨楼。",
+    "flag_count": 3,
+    "flags": [{
+      "center_sim_m": [-8, 0.00999999978, -15],
+      "name": "A",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [0, 0.00999999978, 0],
+      "name": "B",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [8, 0.00999999978, 15],
+      "name": "C",
+      "radius_m": 6
+    }],
+    "legacy_v1_path": "",
+    "map_id": "proving_ground",
+    "metadata_json_path": "maps/proving_ground.json",
+    "name_en": "Coastal Proving Ground",
+    "name_zh": "港口靶场",
+    "smap_v2_path": "maps/proving_ground.simmap",
+    "spawns": [{
+      "center_sim_m": [0, 0.00999999978, -30],
+      "half_extent_sim_m": [5.5, 1, 3.5],
+      "team": 0
+    }, {
+      "center_sim_m": [0, 0.00999999978, 30],
+      "half_extent_sim_m": [5.5, 1, 3.5],
+      "team": 1
+    }],
+    "static_count": 49,
+    "theme_id": "training_range"
+  }, {
+    "building_count": 4,
+    "crc64_v1": "",
+    "crc64_v2": "36e4e4b6911c328e",
+    "default_mode": "conquest_standard",
+    "description_en": "Contest A, C and E along the main freight lane, or climb the ramps to the warehouses and watchtowers overlooking loading bays B and D.",
+    "description_zh": "沿中央货道争夺 A、C、E，或从两侧斜坡登上仓库和岗楼，俯瞰装卸区的 B、D 两点。",
+    "flag_count": 5,
+    "flags": [{
+      "center_sim_m": [0, 0, -27],
+      "name": "A",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [23, 0, 0],
+      "name": "B",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [0, 0, 0],
+      "name": "C",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [-23, 0, 0],
+      "name": "D",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [0, 0, 27],
+      "name": "E",
+      "radius_m": 6
+    }],
+    "legacy_v1_path": "",
+    "map_id": "dockyard_depot",
+    "metadata_json_path": "maps/dockyard_depot.json",
+    "name_en": "Dockyard Depot",
+    "name_zh": "船坞货场",
+    "smap_v2_path": "maps/dockyard_depot.simmap",
+    "spawns": [{
+      "center_sim_m": [0, 0, -46],
+      "half_extent_sim_m": [7.5, 1, 3.75],
+      "team": 0
+    }, {
+      "center_sim_m": [0, 0, 46],
+      "half_extent_sim_m": [7.5, 1, 3.75],
+      "team": 1
+    }],
+    "static_count": 75,
+    "theme_id": "training_range"
+  }, {
+    "building_count": 3,
+    "crc64_v1": "",
+    "crc64_v2": "163e077b022991c6",
+    "default_mode": "conquest_standard",
+    "description_en": "Fight for four points along zigzag trenches. Hold A and D inside the bunkers or climb the central lookout above the open ground at B and C.",
+    "description_zh": "穿过之字形战壕，攻守东西碉堡内的 A、D 据点，或沿坡道登上中央观察台，俯瞰南北两处露天据点 B、C。",
+    "flag_count": 4,
+    "flags": [{
+      "center_sim_m": [0, 0, -26],
+      "name": "A",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [22, 0, 0],
+      "name": "B",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [-22, 0, 0],
+      "name": "C",
+      "radius_m": 6
+    }, {
+      "center_sim_m": [0, 0, 26],
+      "name": "D",
+      "radius_m": 6
+    }],
+    "legacy_v1_path": "",
+    "map_id": "trench_outpost",
+    "metadata_json_path": "maps/trench_outpost.json",
+    "name_en": "Trench Outpost",
+    "name_zh": "战壕前哨",
+    "smap_v2_path": "maps/trench_outpost.simmap",
+    "spawns": [{
+      "center_sim_m": [0, 0, -45],
+      "half_extent_sim_m": [6, 1, 3.5],
+      "team": 0
+    }, {
+      "center_sim_m": [0, 0, 45],
+      "half_extent_sim_m": [6, 1, 3.5],
+      "team": 1
+    }],
+    "static_count": 73,
+    "theme_id": "training_range"
+  }]
+}

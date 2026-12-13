@@ -1,0 +1,38 @@
+{
+  "default_mode_id": "conquest_standard",
+  "format": "MODES_CATALOG v1",
+  "modes": [{
+    "bleed_interval_ticks": 60,
+    "capture_radius_m": 6.0,
+    "friendly_fire": false,
+    "id": "conquest_standard",
+    "name_en": "Standard Conquest",
+    "name_zh": "标准征服",
+    "redeploy_ticks": 60,
+    "respawn_ticks": 180,
+    "squad_size": 4,
+    "starting_tickets": 200
+  }, {
+    "bleed_interval_ticks": 60,
+    "capture_radius_m": 6.0,
+    "friendly_fire": false,
+    "id": "conquest_blitz",
+    "name_en": "Blitz Conquest",
+    "name_zh": "快速征服",
+    "redeploy_ticks": 60,
+    "respawn_ticks": 120,
+    "squad_size": 4,
+    "starting_tickets": 100
+  }, {
+    "bleed_interval_ticks": 45,
+    "capture_radius_m": 6.0,
+    "friendly_fire": true,
+    "id": "conquest_hardcore",
+    "name_en": "Hardcore Conquest",
+    "name_zh": "硬核征服",
+    "redeploy_ticks": 60,
+    "respawn_ticks": 180,
+    "squad_size": 4,
+    "starting_tickets": 150
+  }]
+}

@@ -1,0 +1,121 @@
+# 港口靶场。这里的数值都是 UE 厘米，最后一个坐标 Z 表示高度。
+# box 名称 中心X 中心Y 中心Z 半长 半宽 半高
+# 地板顶面为 -49 + 50 = 1 厘米。四周的挡墙沿地板内缘相接，四角不交叠。
+box range_floor 0 0 -49 3600 3600 50
+box north_boundary 0 3580 131 3600 20 130
+box south_boundary 0 -3580 131 3600 20 130
+box west_boundary -3580 0 131 20 3560 130
+box east_boundary 3580 0 131 20 3560 130
+
+# 从 A 到 B 再到 C，每一段都横跨 15 米和 8 米，直线距离是 17 米。
+# 据点最后一个数是半径。出生区最后三个数是半尺寸，具体站位另见 map.json。
+flag A -1500 -800 1 600
+flag B 0 0 1 600
+flag C 1500 800 1 600
+spawn 0 -3000 0 1 350 550 100
+spawn 1 3000 0 1 350 550 100
+
+# 每个据点周围的四段矮墙错开摆放，中心和墙角都留有通道。
+# 一堵高 90 厘米的墙，半高是 45，中心高度为 1 + 45。hullbox 会把八个角作为凸包顶点保存。
+box cover_A_0 -1900 -980 46 20 110 45
+hullbox cover_A_1 -1100 -620 46 20 110 45
+box cover_A_2 -1680 -400 50 110 20 49
+box cover_A_3 -1320 -1200 50 110 20 49
+
+hullbox cover_B_0 -400 -180 48 20 110 47
+hullbox cover_B_1 400 180 48 20 110 47
+box cover_B_2 -180 400 45 110 20 44
+box cover_B_3 180 -400 45 110 20 44
+
+box cover_C_0 1900 980 46 20 110 45
+hullbox cover_C_1 1100 620 46 20 110 45
+box cover_C_2 1680 400 50 110 20 49
+box cover_C_3 1320 1200 50 110 20 49
+
+# 两端各设两段矮墙。出生区和最近的墙面之间还留有 380 厘米的空地。
+box cover_west_0 -2250 -300 46 20 140 45
+box cover_west_1 -2250 300 46 20 140 45
+box cover_east_0 2250 300 46 20 140 45
+box cover_east_1 2250 -300 46 20 140 45
+
+# 两座楼的外侧各有一道独立的实心台阶。每级进深 50 厘米，升高 20 厘米。
+# 每一级都从地面垒起，楼板倒塌时台阶仍能站稳。第 14 级顶面与二楼楼面同高，均为 281 厘米。
+box north_step_01 0 2475 11 100 25 10
+box north_step_02 0 2425 21 100 25 20
+box north_step_03 0 2375 31 100 25 30
+box north_step_04 0 2325 41 100 25 40
+box north_step_05 0 2275 51 100 25 50
+box north_step_06 0 2225 61 100 25 60
+box north_step_07 0 2175 71 100 25 70
+box north_step_08 0 2125 81 100 25 80
+box north_step_09 0 2075 91 100 25 90
+box north_step_10 0 2025 101 100 25 100
+box north_step_11 0 1975 111 100 25 110
+box north_step_12 0 1925 121 100 25 120
+box north_step_13 0 1875 131 100 25 130
+box north_step_14 0 1825 141 100 25 140
+
+box south_step_01 0 -2475 11 100 25 10
+box south_step_02 0 -2425 21 100 25 20
+box south_step_03 0 -2375 31 100 25 30
+box south_step_04 0 -2325 41 100 25 40
+box south_step_05 0 -2275 51 100 25 50
+box south_step_06 0 -2225 61 100 25 60
+box south_step_07 0 -2175 71 100 25 70
+box south_step_08 0 -2125 81 100 25 80
+box south_step_09 0 -2075 91 100 25 90
+box south_step_10 0 -2025 101 100 25 100
+box south_step_11 0 -1975 111 100 25 110
+box south_step_12 0 -1925 121 100 25 120
+box south_step_13 0 -1875 131 100 25 130
+box south_step_14 0 -1825 141 100 25 140
+
+# building 名称后的 1 是地面高度。四根柱子各托住一组梁、楼板和两块护墙。
+# 同层构件只在边缘相接。比如移除 0 号柱，0 号梁和楼板及其两面墙就失去支撑，其他三组仍然稳定。
+building north_bunker 1
+piece column_0 -180 1350 116 45 50 115
+piece column_1 180 1350 116 45 50 115
+piece column_2 -180 1650 116 45 50 115
+piece column_3 180 1650 116 45 50 115
+piece beam_0 -180 1350 246 180 50 15
+piece beam_1 180 1350 246 180 50 15
+piece beam_2 -180 1650 246 180 50 15
+piece beam_3 180 1650 246 180 50 15
+piece slab_0 -180 1350 271 180 150 10
+piece slab_1 180 1350 271 180 150 10
+piece slab_2 -180 1650 271 180 150 10
+piece slab_3 180 1650 271 180 150 10
+# 朝场地中央的一侧是矮护墙，背面在中间留出宽 240 厘米的楼梯口。
+piece rail_0 -180 1218 331 180 18 50
+piece rail_1 180 1218 331 180 18 50
+piece rail_2 -240 1782 331 120 18 50
+piece rail_3 240 1782 331 120 18 50
+piece side_0 -340 1350 396 20 110 115
+piece side_1 340 1350 396 20 110 115
+piece side_2 -340 1650 396 20 110 115
+piece side_3 340 1650 396 20 110 115
+end
+
+# 南楼由北楼绕场地中心旋转半圈得到，X 和 Y 同时取反，Z 保持不变。
+building south_bunker 1
+piece column_0 180 -1350 116 45 50 115
+piece column_1 -180 -1350 116 45 50 115
+piece column_2 180 -1650 116 45 50 115
+piece column_3 -180 -1650 116 45 50 115
+piece beam_0 180 -1350 246 180 50 15
+piece beam_1 -180 -1350 246 180 50 15
+piece beam_2 180 -1650 246 180 50 15
+piece beam_3 -180 -1650 246 180 50 15
+piece slab_0 180 -1350 271 180 150 10
+piece slab_1 -180 -1350 271 180 150 10
+piece slab_2 180 -1650 271 180 150 10
+piece slab_3 -180 -1650 271 180 150 10
+piece rail_0 180 -1218 331 180 18 50
+piece rail_1 -180 -1218 331 180 18 50
+piece rail_2 240 -1782 331 120 18 50
+piece rail_3 -240 -1782 331 120 18 50
+piece side_0 340 -1350 396 20 110 115
+piece side_1 -340 -1350 396 20 110 115
+piece side_2 340 -1650 396 20 110 115
+piece side_3 -340 -1650 396 20 110 115
+end

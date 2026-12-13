@@ -1,0 +1,30 @@
+LIBRARY bf_core
+; Windows 按这份清单导出全部 C 入口。名称须与 client_ffi.cpp 的导出标记及 sim_ffi.h 的声明一致。
+EXPORTS
+    sim_client_connect_udp
+    sim_client_attach_network
+    sim_client_network_state
+    sim_client_local_slot
+    sim_client_create
+    sim_client_create_with_map
+    sim_client_load_animation
+    sim_client_destroy
+    sim_client_ingest_snapshot
+    sim_client_tick_and_interpolate
+    sim_client_set_render_options
+    sim_client_get_map_crc64
+    sim_client_serialize_size
+    sim_client_serialize_memory
+    sim_client_deserialize_memory
+    sim_client_start_local_match
+    sim_client_ingest_tactical_snapshot
+    sim_client_get_match_hud
+    sim_client_attach_tactical_network
+    sim_client_get_ui_extras
+    sim_client_reset_local_match
+; 新增的内容查询和加载入口放在末尾，旧接口名称保持不变。
+    sim_client_load_weapons
+    sim_client_get_weapon_count
+    sim_client_get_weapon_info
+    sim_client_get_weapons_crc64
+    sim_client_get_map_info

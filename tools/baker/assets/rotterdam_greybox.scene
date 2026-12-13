@@ -1,0 +1,121 @@
+# 鹿特丹灰盒示例。先用简单形状确定碰撞范围，再由客户端绘制外观。
+# 场景里的坐标和长度都按 UE 惯例用厘米，Z 轴朝上。box 后面三个坐标是中心，再后面三个是沿各轴的半尺寸。
+# 例如 west_bank 的 Z 中心为 -49、竖直半尺寸为 50，因此盒子顶面在 Z = 1 厘米处。烘焙器会转换到核心坐标。
+# box <name> centerX centerY centerZ halfX halfY halfZ
+# 两岸和桥面。核心还会提供全局地板。
+box west_bank 0 -2100 -49 4200 1700 50
+box east_bank 0 2100 -49 4200 1700 50
+box bridge_deck 0 0 -19 550 400 20
+box north_crossing 3400 0 -19 450 400 20
+box south_crossing -3400 0 -19 450 400 20
+# flag 的字母是据点名，随后是中心位置和占领半径。这里的 600 厘米经烘焙后为核心里的 6 米。
+flag A -1050 -1150 0 600
+flag B 0 0 0 600
+flag C 1200 1450 0 600
+# spawn 的 0、1 表示队伍。随后三个数是出生区域的中心，最后三个数是三个方向的半尺寸，描述一片区域。
+spawn 0 -3200 -2600 0 350 450 100
+spawn 1 3200 2600 0 350 450 100
+# 三处旗点周围的矮墙之间留出通道。hullbox 也用中心和半尺寸描述，但写入地图时保存凸包顶点。
+box cover_A_0 -1430 -1330 42.5 90 20 42.5
+hullbox cover_A_1 -670 -970 45 90 20 45
+box cover_A_2 -1230 -770 47.5 20 90 47.5
+box cover_A_3 -870 -1530 50 20 90 50
+box cover_B_0 -380 -180 42.5 90 20 42.5
+hullbox cover_B_1 380 180 45 90 20 45
+box cover_B_2 -180 380 47.5 20 90 47.5
+box cover_B_3 180 -380 50 20 90 50
+box cover_C_0 820 1270 42.5 90 20 42.5
+hullbox cover_C_1 1580 1630 45 90 20 45
+box cover_C_2 1020 1830 47.5 20 90 47.5
+box cover_C_3 1380 1070 50 20 90 50
+# 四栋两层建筑，每栋分东西两翼，支撑各自独立。hullpiece 是按凸包写出的建筑部件。
+# 每栋楼内的行序就是位编号。下面两根西侧柱子占第 0、1 位，横梁占第 2 位，东翼从第 10 位开始。
+# building 名称后的数值是地面高度。从这一行到 end 之间的 piece 都属于同一栋可破坏建筑，烘焙器根据各块的位置计算支撑关系。
+building brick_house 0
+piece west_column_0 -2335 -2570 105 30 30 105
+piece west_column_1 -1865 -2570 105 30 30 105
+piece west_beam -2100 -2570 230 265 30 20
+piece west_floor_0 -2232.5 -2505 260 132.5 95 10
+piece west_floor_1 -1967.5 -2505 260 132.5 95 10
+piece west_upper_panel_0 -2312 -2570 380 52.8 24 110
+piece west_upper_panel_1 -2206 -2570 380 52.8 24 110
+piece west_upper_panel_2 -2100 -2570 380 52.8 24 110
+piece west_upper_panel_3 -1994 -2570 380 52.8 24 110
+piece west_upper_panel_4 -1888 -2570 380 52.8 24 110
+piece east_column_0 -2335 -2230 105 30 30 105
+piece east_column_1 -1865 -2230 105 30 30 105
+piece east_beam -2100 -2230 230 265 30 20
+piece east_floor_0 -2232.5 -2295 260 132.5 95 10
+piece east_floor_1 -1967.5 -2295 260 132.5 95 10
+piece east_upper_panel_0 -2312 -2230 380 52.8 24 110
+piece east_upper_panel_1 -2206 -2230 380 52.8 24 110
+piece east_upper_panel_2 -2100 -2230 380 52.8 24 110
+piece east_upper_panel_3 -1994 -2230 380 52.8 24 110
+piece east_upper_panel_4 -1888 -2230 380 52.8 24 110
+end
+building market_hall 0
+piece west_column_0 1015 -2520 105 30 30 105
+piece west_column_1 1485 -2520 105 30 30 105
+piece west_beam 1250 -2520 230 265 30 20
+piece west_floor_0 1117.5 -2455 260 132.5 95 10
+piece west_floor_1 1382.5 -2455 260 132.5 95 10
+piece west_upper_panel_0 1038 -2520 380 52.8 24 110
+piece west_upper_panel_1 1144 -2520 380 52.8 24 110
+piece west_upper_panel_2 1250 -2520 380 52.8 24 110
+piece west_upper_panel_3 1356 -2520 380 52.8 24 110
+piece west_upper_panel_4 1462 -2520 380 52.8 24 110
+piece east_column_0 1015 -2180 105 30 30 105
+piece east_column_1 1485 -2180 105 30 30 105
+piece east_beam 1250 -2180 230 265 30 20
+piece east_floor_0 1117.5 -2245 260 132.5 95 10
+piece east_floor_1 1382.5 -2245 260 132.5 95 10
+piece east_upper_panel_0 1038 -2180 380 52.8 24 110
+piece east_upper_panel_1 1144 -2180 380 52.8 24 110
+piece east_upper_panel_2 1250 -2180 380 52.8 24 110
+piece east_upper_panel_3 1356 -2180 380 52.8 24 110
+piece east_upper_panel_4 1462 -2180 380 52.8 24 110
+end
+building canal_house 0
+piece west_column_0 -1985 2180 105 30 30 105
+piece west_column_1 -1515 2180 105 30 30 105
+piece west_beam -1750 2180 230 265 30 20
+piece west_floor_0 -1882.5 2245 260 132.5 95 10
+piece west_floor_1 -1617.5 2245 260 132.5 95 10
+piece west_upper_panel_0 -1962 2180 380 52.8 24 110
+piece west_upper_panel_1 -1856 2180 380 52.8 24 110
+piece west_upper_panel_2 -1750 2180 380 52.8 24 110
+piece west_upper_panel_3 -1644 2180 380 52.8 24 110
+piece west_upper_panel_4 -1538 2180 380 52.8 24 110
+piece east_column_0 -1985 2520 105 30 30 105
+piece east_column_1 -1515 2520 105 30 30 105
+piece east_beam -1750 2520 230 265 30 20
+piece east_floor_0 -1882.5 2455 260 132.5 95 10
+piece east_floor_1 -1617.5 2455 260 132.5 95 10
+piece east_upper_panel_0 -1962 2520 380 52.8 24 110
+piece east_upper_panel_1 -1856 2520 380 52.8 24 110
+piece east_upper_panel_2 -1750 2520 380 52.8 24 110
+piece east_upper_panel_3 -1644 2520 380 52.8 24 110
+piece east_upper_panel_4 -1538 2520 380 52.8 24 110
+end
+building warehouse 0
+piece west_column_0 2215 1580 105 30 30 105
+piece west_column_1 2685 1580 105 30 30 105
+piece west_beam 2450 1580 230 265 30 20
+piece west_floor_0 2317.5 1645 260 132.5 95 10
+piece west_floor_1 2582.5 1645 260 132.5 95 10
+piece west_upper_panel_0 2238 1580 380 52.8 24 110
+piece west_upper_panel_1 2344 1580 380 52.8 24 110
+piece west_upper_panel_2 2450 1580 380 52.8 24 110
+piece west_upper_panel_3 2556 1580 380 52.8 24 110
+piece west_upper_panel_4 2662 1580 380 52.8 24 110
+piece east_column_0 2215 1920 105 30 30 105
+piece east_column_1 2685 1920 105 30 30 105
+piece east_beam 2450 1920 230 265 30 20
+piece east_floor_0 2317.5 1855 260 132.5 95 10
+piece east_floor_1 2582.5 1855 260 132.5 95 10
+piece east_upper_panel_0 2238 1920 380 52.8 24 110
+piece east_upper_panel_1 2344 1920 380 52.8 24 110
+piece east_upper_panel_2 2450 1920 380 52.8 24 110
+piece east_upper_panel_3 2556 1920 380 52.8 24 110
+piece east_upper_panel_4 2662 1920 380 52.8 24 110
+end

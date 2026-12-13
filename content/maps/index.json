@@ -1,0 +1,9 @@
+{
+  "default_map_id": "rotterdam_greybox",
+  "maps": [
+    "rotterdam_greybox",
+    "proving_ground",
+    "dockyard_depot",
+    "trench_outpost"
+  ]
+}

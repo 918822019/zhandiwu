@@ -1,0 +1,133 @@
+# 船坞货场，长 112 米，宽 76 米。这里用厘米，X 从西向东，Y 从南向北，Z 朝上。
+# 地板上表面在 Z = 0。四面围墙在转角处相接，短边的两端各让出 40 厘米。
+box depot_floor 0 0 -50 5600 3800 50
+box north_fence 0 3780 170 5600 20 170
+box south_fence 0 -3780 170 5600 20 170
+box west_fence -5580 0 170 20 3760 170
+box east_fence 5580 0 170 20 3760 170
+
+# A、C、E 串起中央货道。B、D 在南北装卸区，离 C 各 23 米。
+flag A -2700 0 0 600
+flag B 0 2300 0 600
+flag C 0 0 0 600
+flag D 0 -2300 0 600
+flag E 2700 0 0 600
+
+# 每队两排，每排四人，具体位置见 map.json。正前方的集装箱挡住直线视野，两头都能绕行。
+spawn 0 -4600 0 0 375 750 100
+spawn 1 4600 0 0 375 750 100
+box west_screen -3800 0 130 120 650 130
+box east_screen 3800 0 130 120 650 130
+
+# 先在原点摆四段 90 厘米高的矮墙。把整组移到各旗点，墙与墙之间的缺口仍然对齐。
+template barriers
+box west -420 -180 45 20 120 45
+box east 420 180 45 20 120 45
+box north -180 420 45 120 20 45
+box south 180 -420 45 120 20 45
+end
+place barriers A_ -2700 0 0
+place barriers B_ 0 2300 0
+place barriers C_ 0 0 0
+place barriers D_ 0 -2300 0
+place barriers E_ 2700 0 0
+
+# 中央货道的集装箱错开摆放，留出通往两侧装卸区的岔路。
+box west_container -1150 -90 130 110 330 130
+box east_container 1150 90 130 110 330 130
+box west_pallet -800 625 45 150 20 45
+box east_pallet 800 -625 45 150 20 45
+
+# 两对倾倒的货箱。角度绕核心的 Z 轴，换到这里就是绕长边 X 倾斜。
+# 横截面是边长 200 厘米的正方形。倾斜 30 度后，中心到最低棱约为 136.60 厘米。
+box nw_tipped_cargo -2100 930 136.60254 260 100 100 30
+box ne_tipped_cargo 2100 930 136.60254 260 100 100 -30
+box sw_tipped_cargo -2100 -930 136.60254 260 100 100 30
+box se_tipped_cargo 2100 -930 136.60254 260 100 100 -30
+
+# 从 C 往南或往北都有一座装卸台。斜坡的方向指向高端，恰好与台面在 120 厘米处相接。
+wedge north_dock_ramp 0 910 60 150 180 60 +y
+box north_dock 0 1260 60 280 170 60
+wedge south_dock_ramp 0 -910 60 150 180 60 -y
+box south_dock 0 -1260 60 280 170 60
+
+# 从两队出生区往外走，先经过矮墙和货箱，再到仓库斜坡。最外侧留出一条绕行通道。
+template cross_lane
+box west_wall -4300 0 45 180 25 45
+box east_wall 4300 0 45 180 25 45
+box west_crate -3200 0 95 120 180 95
+box east_crate 3200 0 95 120 180 95
+box west_stack -1130 0 130 230 110 130
+box east_stack 1130 0 130 230 110 130
+end
+place cross_lane north_inner_ 0 1260 0
+place cross_lane south_inner_ 0 -1260 0
+place cross_lane north_outer_ 0 3260 0
+place cross_lane south_outer_ 0 -3260 0
+
+# 每座楼前都有一条宽 3 米的坡道。东西两侧的上坡方向相反，均用 10 米爬升 3.2 米。
+template loading_bay
+box west_crate -4300 0 120 110 320 120
+box east_crate 4300 0 120 110 320 120
+wedge west_ramp -2900 0 160 500 150 160 +x
+wedge east_ramp 2900 0 160 500 150 160 -x
+box west_wall -930 0 45 20 180 45
+box east_wall 930 0 45 20 180 45
+end
+place loading_bay north_ 0 2300 0
+place loading_bay south_ 0 -2300 0
+
+# 四座楼共用下层框架。每根柱子支撑自己上方的一段梁、一块楼板和两段护墙。
+# 从下往上看，柱顶是 260 厘米，梁顶是 300 厘米，楼面是 320 厘米，护墙顶是 410 厘米。
+# 四块楼板只在边缘相接。少一根柱子时，对应的四分之一塌落，另外三块仍有支撑。
+template deck
+piece post_nw -280 260 130 45 45 130
+piece post_ne 280 260 130 45 45 130
+piece post_sw -280 -260 130 45 45 130
+piece post_se 280 -260 130 45 45 130
+piece beam_nw -250 260 280 250 45 20
+piece beam_ne 250 260 280 250 45 20
+piece beam_sw -250 -260 280 250 45 20
+piece beam_se 250 -260 280 250 45 20
+piece slab_nw -250 200 310 250 200 10
+piece slab_ne 250 200 310 250 200 10
+piece slab_sw -250 -200 310 250 200 10
+piece slab_se 250 -200 310 250 200 10
+piece rail_nw -230 380 365 230 20 45
+piece rail_ne 230 380 365 230 20 45
+piece rail_sw -230 -380 365 230 20 45
+piece rail_se 230 -380 365 230 20 45
+# 东西两头各留 360 厘米宽的入口，比坡道多出 60 厘米。
+piece gate_nw -480 290 365 20 110 45
+piece gate_ne 480 290 365 20 110 45
+piece gate_sw -480 -290 365 20 110 45
+piece gate_se 480 -290 365 20 110 45
+end
+
+# 仓库在护墙上再立四面墙，各托一片屋顶，墙与墙之间留窗。岗楼只用露天平台。
+template shed
+piece panel_nw -310 380 490 150 20 80
+piece panel_ne 310 380 490 150 20 80
+piece panel_sw -310 -380 490 150 20 80
+piece panel_se 310 -380 490 150 20 80
+piece roof_nw -250 200 580 250 200 10
+piece roof_ne 250 200 580 250 200 10
+piece roof_sw -250 -200 580 250 200 10
+piece roof_se 250 -200 580 250 200 10
+end
+
+# 仓库和岗楼沿对角线成对布置。每栋楼单独计算承重关系，地基都在 Z = 0。
+building northwest_warehouse 0
+place deck nw_ -1900 2300 0
+place shed nw_ -1900 2300 0
+end
+building northeast_watchtower 0
+place deck ne_ 1900 2300 0
+end
+building southwest_watchtower 0
+place deck sw_ -1900 -2300 0
+end
+building southeast_warehouse 0
+place deck se_ 1900 -2300 0
+place shed se_ 1900 -2300 0
+end

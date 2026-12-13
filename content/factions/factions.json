@@ -1,0 +1,28 @@
+{
+  "factions": [
+    {
+      "team_id": 0,
+      "slug": "blue",
+      "name_zh": "蓝方",
+      "name_en": "Blue Team",
+      "uniform_rgb": [44, 76, 110],
+      "accent_rgb": [62, 160, 240],
+      "signal_rgb": [96, 224, 255],
+      "squad_callsigns_zh": ["灯塔", "海燕", "浪花", "帆船", "礁石", "银鸥", "海风", "星图"],
+      "squad_callsigns_en": ["Beacon", "Petrel", "Surf", "Sail", "Reef", "Gull", "Breeze", "Atlas"],
+      "default_weapon_id": 0
+    },
+    {
+      "team_id": 1,
+      "slug": "red",
+      "name_zh": "红方",
+      "name_en": "Red Team",
+      "uniform_rgb": [116, 54, 50],
+      "accent_rgb": [236, 82, 64],
+      "signal_rgb": [255, 147, 80],
+      "squad_callsigns_zh": ["晨曦", "赤狐", "火花", "枫叶", "琥珀", "晚霞", "流星", "余烬"],
+      "squad_callsigns_en": ["Dawn", "Fox", "Spark", "Maple", "Amber", "Sunset", "Meteor", "Ember"],
+      "default_weapon_id": 0
+    }
+  ]
+}

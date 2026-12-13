@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "BF Offline Simulation Asset Baker",
+  "Description": "Editor-only SMAP/SANM export using the shared standalone C++20 baker.",
+  "Category": "Editor",
+  "EngineVersion": "5.8.0",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "BfBaker", "Type": "Editor", "LoadingPhase": "Default" }
+  ]
+}

@@ -1,0 +1,141 @@
+# 战壕前哨。俯视时 X 向东，Y 向北，Z 向上。所有坐标和半尺寸都用厘米。
+# 整张图长 104 米、宽 68 米。把地面抬高成土堤，堤间留下的低处就是战壕。
+box trench_floor 0 0 -50 5200 3400 50
+box west_fence -5180 0 170 20 3400 170
+box east_fence 5180 0 170 20 3400 170
+box north_fence 0 3380 170 5160 20 170
+box south_fence 0 -3380 170 5160 20 170
+
+# A、D 在东西两座碉堡内。B、C 在南北露天阵地，四面都可以进入。
+flag A -2600 0 0 600
+flag B 0 2200 0 600
+flag C 0 -2200 0 600
+flag D 2600 0 0 600
+
+# 每队两排，每排四个站位。map.json 里的第三个数对应这里的 X，第二个数是脚底高度。
+# 例如 0 队第一个点是 (-4300, -160, 10) 厘米，离地 10 厘米。
+spawn 0 -4500 0 0 350 600 100
+spawn 1 4500 0 0 350 600 100
+box west_bank -3700 0 125 120 650 125
+box east_bank 3700 0 125 120 650 125
+
+# 从西往东走，先绕过南面的短堤，再穿过中间 2 米宽的缺口，最后绕过北面的短堤。
+# 两条长堤各有一面冲锋坡。坡底落在地面，坡顶和堤顶同高，都是 150 厘米。
+template zigzag
+box south_spur -300 -240 75 200 290 75
+box north_spur 300 240 75 200 290 75
+box south_bank 0 -775 75 500 245 75
+box north_bank 0 775 75 500 245 75
+wedge south_ramp 0 -1270 75 150 250 75 +y
+wedge north_ramp 0 1270 75 150 250 75 -y
+# 堤顶矮墙只挡住半边，另一半留给玩家跳回壕沟。
+box south_lip 250 -550 195 175 20 45
+box north_lip -250 550 195 175 20 45
+end
+place zigzag west_ -1300 0 0
+place zigzag east_ 1300 0 0
+
+# 两翼各有一段折向外侧的土堤。从斜坡登上长堤，可以沿拐角走到短堤。
+# 沿边墙绕行时，每穿过一段空地就能遇到一处 85 至 95 厘米高的可翻越矮墙。
+template flank
+box west_bank -3200 0 75 650 225 75
+box east_bank 3200 0 75 650 225 75
+wedge west_ramp -2250 0 75 300 150 75 -x
+wedge east_ramp 2250 0 75 300 150 75 +x
+box west_entry -4500 0 45 200 20 45
+box east_entry 4500 0 45 200 20 45
+end
+place flank north_ 0 1275 0
+place flank south_ 0 -1275 0
+
+template outer_lane
+box west_turn -3800 0 75 350 400 75
+box east_turn 3800 0 75 350 400 75
+box west_stop -1250 0 47.5 20 165 47.5
+box east_stop 1250 0 47.5 20 165 47.5
+end
+place outer_lane north_ 0 1900 0
+place outer_lane south_ 0 -1900 0
+
+# 反坦克拒马由两块方向相反的斜板拼成。角度绕模拟坐标的 Z 轴，即这里的 X 轴。
+# 每块板倾斜 30 度后，板心到最低棱的高度约为 92.94 厘米，水平方向半宽约为 70.98 厘米。
+template barricade
+box left 0 -70.98076 92.94229 175 30 90 30
+box right 0 70.98076 92.94229 175 30 90 -30
+end
+place barricade nw_ -2300 2180 0
+place barricade ne_ 2300 2180 0
+place barricade sw_ -2300 -2180 0
+place barricade se_ 2300 -2180 0
+
+template rear_lane
+box west_wall -4250 0 42.5 175 20 42.5
+box east_wall 4250 0 42.5 175 20 42.5
+box west_bend -2800 0 45 20 160 45
+box east_bend 2800 0 45 20 160 45
+box west_step -1200 0 47.5 180 20 47.5
+box east_step 1200 0 47.5 180 20 47.5
+end
+place rear_lane north_ 0 2950 0
+place rear_lane south_ 0 -2950 0
+
+# 露天据点四周的胸墙错开布置，缺口正对中央碉堡的两条坡道。
+template parapet
+box west -410 150 45 20 180 45
+box east 410 -150 45 20 180 45
+box north 280 420 45 120 20 45
+box south -280 -420 45 120 20 45
+end
+place parapet B_ 0 2200 0
+place parapet C_ 0 -2200 0
+
+# 三座钢筋混凝土碉堡共用骨架。四角厚墙从地面托起横梁，横梁再托住四块顶板。
+# 逐层看顶面高度是 220、260、300 厘米。相邻顶板只在边缘相接，可分块塌落。
+# 东西两头的墙各留出 3 米宽的门，能从壕沟直接走进碉堡。
+template shell
+piece pier_nw -437.5 300 110 62.5 150 110
+piece pier_ne 437.5 300 110 62.5 150 110
+piece pier_sw -437.5 -300 110 62.5 150 110
+piece pier_se 437.5 -300 110 62.5 150 110
+piece beam_nw -250 400 240 250 50 20
+piece beam_ne 250 400 240 250 50 20
+piece beam_sw -250 -400 240 250 50 20
+piece beam_se 250 -400 240 250 50 20
+piece roof_nw -250 225 280 250 225 20
+piece roof_ne 250 225 280 250 225 20
+piece roof_sw -250 -225 280 250 225 20
+piece roof_se 250 -225 280 250 225 20
+end
+
+# 两端碉堡开长窗。窗台高 90 厘米，到梁底还有 130 厘米。
+template windows
+piece sill_nw -187.5 400 45 187.5 50 45
+piece sill_ne 187.5 400 45 187.5 50 45
+piece sill_sw -187.5 -400 45 187.5 50 45
+piece sill_se 187.5 -400 45 187.5 50 45
+end
+building west_bunker 0
+place shell west_ -2600 0 0
+place windows west_ -2600 0 0
+end
+building east_bunker 0
+place shell east_ 2600 0 0
+place windows east_ 2600 0 0
+end
+
+# 中央碉堡下层连接两条战壕，上层是露天观察台。
+# 两条冲锋坡各用 9 米爬升 3 米。平台护墙之间的缺口宽 3.6 米，比坡道宽 60 厘米。
+wedge north_assault 0 900 150 150 450 150 -y
+wedge south_assault 0 -900 150 150 450 150 +y
+building observation_bunker 0
+place shell center_ 0 0 0
+# 留出 30 厘米的缝隙，横梁的重量只落在四角的厚墙上。
+piece north_wall 0 400 95 375 50 95
+piece south_wall 0 -400 95 375 50 95
+piece guard_west -480 0 345 20 450 45
+piece guard_east 480 0 345 20 450 45
+piece guard_nw -320 430 345 140 20 45
+piece guard_ne 320 430 345 140 20 45
+piece guard_sw -320 -430 345 140 20 45
+piece guard_se 320 -430 345 140 20 45
+end

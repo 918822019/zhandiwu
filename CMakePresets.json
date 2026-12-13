@@ -1,0 +1,68 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "release",
+      "displayName": "Main Release (Ninja -> build/)",
+      "description": "主工程 Release 构建，输出到唯一约定的 build/ 目录，供大厅、查看器与测试直接使用",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SIM_BUILD_VIEWER": "ON"
+      }
+    },
+    {
+      "name": "vs-debug",
+      "displayName": "Visual Studio Debug (-> out/build/vs-debug)",
+      "description": "Visual Studio 2022 调试构建，统一输出到 out/build/vs-debug",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/out/build/vs-debug",
+      "cacheVariables": {
+        "SIM_BUILD_VIEWER": "ON"
+      }
+    },
+    {
+      "name": "vs-release",
+      "displayName": "Visual Studio Release (-> out/build/vs-release)",
+      "description": "Visual Studio 2022 发布构建，统一输出到 out/build/vs-release",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/out/build/vs-release",
+      "cacheVariables": {
+        "SIM_BUILD_VIEWER": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "vs-debug",
+      "configurePreset": "vs-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs-release",
+      "configurePreset": "vs-release",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

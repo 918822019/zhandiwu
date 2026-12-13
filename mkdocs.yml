@@ -1,0 +1,137 @@
+site_name: 港区征服战 · 全栈工程文档站
+site_description: 60 Hz 确定性 Jolt 物理核心、64 人联机独服、Go/SQLite 平台大厅、UE 5.8 客户端与离线烘焙管线的纯小白与开发者文档中心
+docs_dir: docs
+# 静态产物统一规范输出到 out/site，不污染仓库根目录
+site_dir: out/site
+use_directory_urls: true
+
+# 动态挂载散落各模块的原生手册，并自动重写源码/文档链接
+hooks:
+  - scripts/mkdocs_hooks.py
+
+# mkdocs serve 时同步监听位于 docs/ 之外的原生文档变动
+watch:
+  - README.md
+  - core/architecture.md
+  - apps/viewer_guide.zh-CN.md
+  - platform/guide_zh.md
+  - platform/README.md
+  - ue_client/README.md
+  - ue_client/UI_Verification.md
+  - ue_client/ArtSource/Harbor/README.md
+  - ue_client/Plugins/Baker/README.md
+  - content/schema.md
+  - tools/baker/README.md
+
+theme:
+  name: material
+  language: zh
+  icon:
+    logo: material/crosshairs-gps
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - 首页: index.md
+
+  - 新手入门:
+      - 00 · 纯小白速通与目录地图: 00_纯小白速通指南与目录地图.md
+      - 项目总览与快速开玩（README）: overview/readme.md
+      - 02 · 术语词典与核心设计决策: 02_术语白话词典与核心设计决策.md
+
+  - 架构与核心:
+      - 01 · 架构全景与阅读地图: 01_小白架构全景与阅读地图.md
+      - 模拟核心与网络内部架构: modules/core_architecture.md
+      - 全库中文注释覆盖清单: 中文注释覆盖清单.md
+
+  - 分模块手册:
+      - Go 大厅平台服务:
+          - 大厅源码导读（中文）: modules/platform_guide.md
+          - 平台构建与 30 条 HTTP 接口: modules/platform_readme.md
+      - UE 5.8 客户端:
+          - UE 客户端开发与试玩指南: modules/ue_client_readme.md
+          - UI 模块与截图验收手册: modules/ue_ui_verification.md
+          - 鹿特丹港区美术素材管线: modules/ue_harbor_art.md
+      - Raylib 调试查看器:
+          - 查看器操作与架构指南: modules/viewer_guide.md
+      - 内容配置与离线烘焙:
+          - 游戏内容 Schema 手册: modules/content_schema.md
+          - 离线烘焙器（Baker）规范: modules/baker_readme.md
+          - UE 编辑器烘焙插件: modules/ue_baker_plugin.md
+
+  - 构建与排错:
+      - 03 · Windows 构建、调试与排错: 03_构建运行调试与常见问题速查.md
+      - 04 · 文档维护与防腐败机制: 04_文档维护与防腐败机制.md
+
+  - 历史归档:
+      - 需求 · Module 2 模拟核心: archive/PRD_Module2_SimCore.md
+      - 需求 · Wave 3 全栈集成: archive/PRD_Wave3_FullStack.md
+      - 历史快照 · Core Snapshot: archive/core_snapshot.md

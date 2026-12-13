@@ -1,0 +1,28 @@
+{
+  "map_id": "dockyard_depot",
+  "name_zh": "船坞货场",
+  "name_en": "Dockyard Depot",
+  "description_zh": "沿中央货道争夺 A、C、E，或从两侧斜坡登上仓库和岗楼，俯瞰装卸区的 B、D 两点。",
+  "description_en": "Contest A, C and E along the main freight lane, or climb the ramps to the warehouses and watchtowers overlooking loading bays B and D.",
+  "theme_id": "training_range",
+  "default_mode": "conquest_standard",
+  "legacy_v1_path": "",
+  "local_spawns_sim_m": [
+    { "team": 0, "pos_sim_m": [-2, 0.1, -44] },
+    { "team": 1, "pos_sim_m": [2, 0.1, 44] },
+    { "team": 0, "pos_sim_m": [2, 0.1, -44] },
+    { "team": 1, "pos_sim_m": [-2, 0.1, 44] },
+    { "team": 0, "pos_sim_m": [-6, 0.1, -44] },
+    { "team": 1, "pos_sim_m": [6, 0.1, 44] },
+    { "team": 0, "pos_sim_m": [6, 0.1, -44] },
+    { "team": 1, "pos_sim_m": [-6, 0.1, 44] },
+    { "team": 0, "pos_sim_m": [-2, 0.1, -48] },
+    { "team": 1, "pos_sim_m": [2, 0.1, 48] },
+    { "team": 0, "pos_sim_m": [2, 0.1, -48] },
+    { "team": 1, "pos_sim_m": [-2, 0.1, 48] },
+    { "team": 0, "pos_sim_m": [-6, 0.1, -48] },
+    { "team": 1, "pos_sim_m": [6, 0.1, 48] },
+    { "team": 0, "pos_sim_m": [6, 0.1, -48] },
+    { "team": 1, "pos_sim_m": [-6, 0.1, 48] }
+  ]
+}

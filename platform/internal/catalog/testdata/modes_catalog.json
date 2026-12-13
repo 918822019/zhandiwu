@@ -1,0 +1,18 @@
+{
+  "format": "MODES_CATALOG v1",
+  "default_mode_id": "conquest_standard",
+  "modes": [
+    {
+      "id": "conquest_standard",
+      "name_zh": "标准征服",
+      "name_en": "Standard Conquest",
+      "starting_tickets": 200,
+      "capture_radius_m": 6.0,
+      "bleed_interval_ticks": 60,
+      "respawn_ticks": 180,
+      "redeploy_ticks": 60,
+      "squad_size": 4,
+      "friendly_fire": false
+    }
+  ]
+}
